@@ -110,7 +110,7 @@
   "id": "dashscope-happywan-video",
   "name": "DashScope HappyWan Video",
   "version": "1.0.0",
-  "author": "Alibaba Cloud / 影策",
+  "author": "Alibaba Cloud / 幕棱镜",
   "description": "通过阿里云百炼 HappyWan 全能参考视频接口生成视频。渠道 Base URL 必须是模型所在地域的业务空间专属 Endpoint。",
   "documentation": "<当前插件的完整 documentation，由 README.md 与 docs/interface.md 拼接而成；为避免 JSON 递归，此处不重复展开正文。>",
   "permissions": [

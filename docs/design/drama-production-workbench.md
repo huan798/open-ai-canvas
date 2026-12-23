@@ -4,11 +4,11 @@
 
 ## 参考与取舍
 
-| 参考 | 可以核实的做法 | 影策采用的部分 |
+| 参考 | 可以核实的做法 | 幕棱镜采用的部分 |
 | --- | --- | --- |
-| ArcReel | `server/services/tasks/resume_executor.py` 从已提交视频的检查点恢复供应商、模型和提交参数。`docs/adr/0047-text-backend-retry-wraps-single-call-only.md` 将文本重试放在单次调用内 | 延用影策已有的作业、任务记录和段版本，只恢复出问题的环节。用户反馈可以用这种连续性解释，实际出片率仍需用作品数据验证 |
+| ArcReel | `server/services/tasks/resume_executor.py` 从已提交视频的检查点恢复供应商、模型和提交参数。`docs/adr/0047-text-backend-retry-wraps-single-call-only.md` 将文本重试放在单次调用内 | 延用幕棱镜已有的作业、任务记录和段版本，只恢复出问题的环节。用户反馈可以用这种连续性解释，实际出片率仍需用作品数据验证 |
 | video-canvas | 短剧工作室的总览、剧本、资产和分镜截图分别围绕不同制作对象组织 | 固定工序导航。总览点格子进对应集，片场单击或键盘选择剧情段后同步检查器，编辑时再打开段详情 |
-| Affect UI | Project Card 把进度放在入口，Agent Trail 把工作拆成可追踪的步骤，Agent Inbox 将事项和处理目标放在一起 | 卡片显示成片集数，总览显示工序和下一步，待处理项直达样片或剧情段。视觉采用影策现有字体、主题色和状态色 |
+| Affect UI | Project Card 把进度放在入口，Agent Trail 把工作拆成可追踪的步骤，Agent Inbox 将事项和处理目标放在一起 | 卡片显示成片集数，总览显示工序和下一步，待处理项直达样片或剧情段。视觉采用幕棱镜现有字体、主题色和状态色 |
 
 设计参考页面见 [Project Card](https://www.affectui.com/components/project-card)、[Agent Trail](https://www.affectui.com/components/agent-trail)、[Agent Inbox](https://www.affectui.com/components/agent-inbox)。
 
@@ -41,7 +41,7 @@
 | --- | --- | --- |
 | Timeline Studio | 主分支 11 月 18 日更新，11 月 9 日发布 v1.0.12，项目 MIT，另列可选模型的许可 | 已在中文时间线拆分片段、撤销并导出带原声 MP4。WebMCP 支持读取工程、提交提案、审阅应用与撤销，依赖浏览器和 Agent 宿主支持。[源码](https://github.com/MartinDelophy/ai-video-editor/tree/8891c08072f015fe97634d6eefd8e5aaef1be3df) · [WebMCP](https://github.com/MartinDelophy/ai-video-editor/blob/8891c08072f015fe97634d6eefd8e5aaef1be3df/docs/webmcp.md) |
 | OpenReel Video | 11 月 20 日发布 v1.0.0，项目 MIT | 也具备多轨、浏览器导出和 Agent 动作。发布资产以桌面安装包为主，Web 集成需对接独立应用。[发行页](https://github.com/Augani/openreel-video/releases/tag/v1.0.0) |
-| WebAV | 开源 SDK 为 MIT，`@webav/av-cliper` 1.2.8 于 1 月 10 日发布 | 可复用浏览器合成能力。采用这条路线需要影策自行维护时间线交互、字幕编辑和 Agent 命令层。[源码与演示](https://github.com/WebAV-Tech/WebAV) |
+| WebAV | 开源 SDK 为 MIT，`@webav/av-cliper` 1.2.8 于 1 月 10 日发布 | 可复用浏览器合成能力。采用这条路线需要幕棱镜自行维护时间线交互、字幕编辑和 Agent 命令层。[源码与演示](https://github.com/WebAV-Tech/WebAV) |
 
 ## 如何判断改造有效
 

@@ -4,13 +4,13 @@
 
 ## 上游能力
 
-| 能力 | 公开示例与协议 | 影策接入 |
+| 能力 | 公开示例与协议 | 幕棱镜接入 |
 | --- | --- | --- |
 | **直接生成 PNG 图层** | Google AI 的京都海报示例只传文本，一次调用 `gemini-nano-banana-3` 生成 4 张同尺寸、保留元素坐标的 PNG。首张是不透明背景，其余是按堆叠顺序返回的透明前景。图层数量和逐层内容写入提示词。 [Google AI 直出示例](https://dev.to/googleai/nano-banana-is-back-with-everything-you-asked-for-and-even-more-3d6l) | 主流程「分层生成」。先以示例的四层规格试跑，更多层数和参考图上限根据对应渠道的真实回包开放。 |
 | **拆分已有图** | Google 公开文档描述一张输入图拆成 3～6 张全幅 PNG。第 0 层由模型补画被遮挡区域。fal 的专用端点收一张图，用 `num_layers` 指定数量，或用有序 `layers` 指定每层内容。 [Google 拆层文档](https://ai.google.dev/gemini-api/docs/image-generation#layer-decomposition) · [fal 拆层接口](https://fal.ai/models/google/nano-banana-3/layer-decomposition/llms.txt) | 「拆分已有图」。已有成图节点预选本图，从空节点进入时选一张源图。 |
 | **直接生成分层 SVG** | Google Interactions 提供 `generation_config.image_config.task = "svg_layering"`，返回 SVG 源文件与 PNG 预览。SVG 可能包含可编辑文字和分组。 [Google 分层 SVG 文档](https://ai.google.dev/gemini-api/docs/image-generation#layered-svg-generation) | 独立能力。后续先交付原文件和预览，再按样本确定元素树编辑范围。 |
 
-HyCanvas 的图层列表可作为结果交互参考。最前面的层排在列表顶部，画布与列表选择联动，行内操作显隐、重命名和排序。影策把这些操作放在当前节点的图层浮层。 [HyCanvas 图层面板](https://github.com/hyscaler/HyCanvas/blob/e3852a72f6c51c387b0d41377e8952084834af8c/frontend/src/components/editor/LayerPanel.tsx) · [层级与撤销](https://github.com/hyscaler/HyCanvas/blob/e3852a72f6c51c387b0d41377e8952084834af8c/packages/editor/src/layers.ts)
+HyCanvas 的图层列表可作为结果交互参考。最前面的层排在列表顶部，画布与列表选择联动，行内操作显隐、重命名和排序。幕棱镜把这些操作放在当前节点的图层浮层。 [HyCanvas 图层面板](https://github.com/hyscaler/HyCanvas/blob/e3852a72f6c51c387b0d41377e8952084834af8c/frontend/src/components/editor/LayerPanel.tsx) · [层级与撤销](https://github.com/hyscaler/HyCanvas/blob/e3852a72f6c51c387b0d41377e8952084834af8c/packages/editor/src/layers.ts)
 
 ## 后台开通与请求
 
@@ -25,7 +25,7 @@ HyCanvas 的图层列表可作为结果交互参考。最前面的层排在列�
 | 分层生成 | `layered_generation` | 非空创作提示词。线路支持时可选参考图，画幅由用户选。 | 一次创建得到一组。按实际输入张数、目标分辨率和计划图层数报价，图层数含背景。 |
 | 拆分已有图 | `layer_decomposition` | 恰好一张源图，补充提示词可空，画幅跟随源图。 | 同样一次创建一组，报价计一张输入和计划图层数。 |
 
-首期沿用按张和分辨率计费。分层规格把「生成份数」固定为一组，报价和创建都在 `imageBillingReservation` 里按操作读取已校验的 `layerCount`，用实际输出层数和尺寸核对结算。合成预览由影策生成，计费张数取原始输出层。产物校验失败时走现有任务失败结算，上游用量单独记录。 [模型报价](../../backend/internal/app/logical_model_quote.go) · [图片预留与用量](../../backend/internal/app/image_billing.go)
+首期沿用按张和分辨率计费。分层规格把「生成份数」固定为一组，报价和创建都在 `imageBillingReservation` 里按操作读取已校验的 `layerCount`，用实际输出层数和尺寸核对结算。合成预览由幕棱镜生成，计费张数取原始输出层。产物校验失败时走现有任务失败结算，上游用量单独记录。 [模型报价](../../backend/internal/app/logical_model_quote.go) · [图片预留与用量](../../backend/internal/app/image_billing.go)
 
 ## 画布交互
 
@@ -38,7 +38,7 @@ HyCanvas 的图层列表可作为结果交互参考。最前面的层排在列�
 | 指定图层 | 正文下方一个默认收起的「指定图层」。展开后从背景到最前景填写，当前行用浅底提示。点击「改为自动」清空说明。 | 结构相同。背景行用于填写如何补全被遮挡的区域。 |
 | 底栏 | 模型 · 方式 · 层数 · 画幅 · 分辨率 · 积分 · **分层生成**。层数包含背景，四层作为首期设计默认。 | 模型 · 方式 · 层数 · 分辨率 · 积分 · **拆分**。画幅在源图旁展示。 |
 
-面板沿用一张柔和底色与圆角的外壳。内部用留白、字重和透明底触发器组织内容，主按钮用现有实底样式。背景处理和思考等级由协议固定。只有一种规格可用时显示摘要，有多种时点击摘要切换。窄面板的规格行可换行，展开区在面板内滚动，输入聚焦时保留键盘焦点轮廓。放大编辑复用同一套草稿。 [现有提示词面板](../../web/src/components/canvas/canvas-node-prompt-panel.tsx) · [影策设计规范](../ui-design-system.md#3-交互与可访问性)
+面板沿用一张柔和底色与圆角的外壳。内部用留白、字重和透明底触发器组织内容，主按钮用现有实底样式。背景处理和思考等级由协议固定。只有一种规格可用时显示摘要，有多种时点击摘要切换。窄面板的规格行可换行，展开区在面板内滚动，输入聚焦时保留键盘焦点轮廓。放大编辑复用同一套草稿。 [现有提示词面板](../../web/src/components/canvas/canvas-node-prompt-panel.tsx) · [幕棱镜设计规范](../ui-design-system.md#3-交互与可访问性)
 
 分层草稿在节点内按模型和方式保存。换规格或来源后刷新报价，报价就绪再提交。当前方式因后台配置变为不可用时，面板提示并切回普通生成，重新计算报价。空节点生成时原地填入结果，再生成或拆分已有图时在旁边创建结果组并保留来源连接。等待期显示「分层生成中」或「拆分中」，组装期显示「正在整理图层」。刷新后接回原任务，缺层时显示实际收到的层数。
 
@@ -76,4 +76,4 @@ HyCanvas 的图层列表可作为结果交互参考。最前面的层排在列�
 | 3. 拆分已有图 | 验证 fal 的 3、4、6 层回包、对象存储源图可达与原始比例。复用图层组和报价逻辑。用遮挡、细节和文字场景对照源图，检查补画区域及主体位置。 |
 | 4. 分层 SVG | 独立声明能力和报价。先交付 SVG 下载与 PNG 预览，保存原始文件。根据样本验证元素树、文字、`viewBox`、`defs` 与变换后，再确定哪些元素能在画布中编辑。 |
 
-当前依据是 Google 公开示例与协议文档、fal 接口、HyCanvas 源码及影策调用链。目标渠道的真实回包、报价和产品页面交互待实施验收。
+当前依据是 Google 公开示例与协议文档、fal 接口、HyCanvas 源码及幕棱镜调用链。目标渠道的真实回包、报价和产品页面交互待实施验收。

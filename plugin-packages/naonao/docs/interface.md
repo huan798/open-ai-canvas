@@ -87,7 +87,7 @@
   "id": "naonao",
   "name": "闹闹API",
   "version": "1.0.0",
-  "author": "闹闹API / 影策",
+  "author": "闹闹API / 幕棱镜",
   "description": "通过豆包格式视频接口提交参考图片、音频和视频，轮询并保存成片。",
   "documentation": "<当前插件的完整 documentation，由 README.md 与 docs/interface.md 拼接而成；为避免 JSON 递归，此处不重复展开正文。>",
   "permissions": [

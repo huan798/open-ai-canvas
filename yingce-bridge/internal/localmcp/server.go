@@ -20,7 +20,7 @@ import (
 func ServeStdio(ctx context.Context, store *identity.Store) error {
 	binding, err := store.LoadBinding()
 	if err != nil || binding.DeviceID == "" {
-		return fmt.Errorf("尚未绑定影策账号，请先运行 yingce-bridge login 或在桌面客户端完成绑定")
+		return fmt.Errorf("尚未绑定幕棱镜账号，请先运行 yingce-bridge login 或在桌面客户端完成绑定")
 	}
 	bundle, _, err := store.LoadSecrets(binding.ServerOrigin)
 	if err != nil || bundle.AccessToken == "" {
@@ -36,7 +36,7 @@ func ServeStdio(ctx context.Context, store *identity.Store) error {
 
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "yingce_list_canvases",
-		Description: "列出当前绑定影策账号下的在线画布摘要",
+		Description: "列出当前绑定幕棱镜账号下的在线画布摘要",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, args struct {
 		Limit int `json:"limit,omitempty" jsonschema:"返回数量上限（默认20，最大50）"`
 	}) (*mcp.CallToolResult, any, error) {
@@ -84,7 +84,7 @@ func ServeStdio(ctx context.Context, store *identity.Store) error {
 
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "yingce_list_assets",
-		Description: "列出当前绑定影策账号下的在线素材元数据摘要",
+		Description: "列出当前绑定幕棱镜账号下的在线素材元数据摘要",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, args struct {
 		Limit int `json:"limit,omitempty" jsonschema:"返回数量上限（默认20，最大50）"`
 	}) (*mcp.CallToolResult, any, error) {

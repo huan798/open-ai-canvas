@@ -1,6 +1,6 @@
 {
     "$schema": "https://schema.tauri.app/config/2",
-    "productName": "Yingce Bridge",
+    "productName": "Specta Bridge",
     "version": "2.0.0-alpha.1",
     "identifier": "ai.yingce.bridge",
     "build": {
@@ -13,7 +13,7 @@
         "windows": [
             {
                 "label": "main",
-                "title": "影策 Bridge",
+                "title": "幕棱镜 Bridge",
                 "width": 1080,
                 "height": 760,
                 "minWidth": 860,

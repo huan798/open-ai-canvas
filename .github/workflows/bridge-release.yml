@@ -122,17 +122,17 @@ jobs:
         run: |
           VERSION="${GITHUB_REF_NAME#bridge-v}"
           if [[ "$VERSION" == "$GITHUB_REF_NAME" ]]; then VERSION="2.0.0-alpha.1"; fi
-          APP_PATH="yingce-bridge-desktop/src-tauri/target/${{ matrix.target }}/release/bundle/macos/Yingce Bridge.app"
+          APP_PATH="yingce-bridge-desktop/src-tauri/target/${{ matrix.target }}/release/bundle/macos/Specta Bridge.app"
           STAGE_DIR="$(mktemp -d)"
           if [[ -z "${APPLE_SIGNING_IDENTITY:-}" ]]; then
             codesign --force --deep --sign - "$APP_PATH"
           fi
-          cp -R "$APP_PATH" "$STAGE_DIR/Yingce Bridge.app"
+          cp -R "$APP_PATH" "$STAGE_DIR/Specta Bridge.app"
           ln -s /Applications "$STAGE_DIR/Applications"
           DMG_ARCH="${{ matrix.goarch }}"
           if [[ "$DMG_ARCH" == "arm64" ]]; then DMG_ARCH="aarch64"; fi
           if [[ "$DMG_ARCH" == "amd64" ]]; then DMG_ARCH="x64"; fi
-          hdiutil create -volname "Yingce Bridge" -srcfolder "$STAGE_DIR" -ov -format UDZO "dist-bridge/Yingce-Bridge_${VERSION}_${DMG_ARCH}.dmg"
+          hdiutil create -volname "Specta Bridge" -srcfolder "$STAGE_DIR" -ov -format UDZO "dist-bridge/Specta-Bridge_${VERSION}_${DMG_ARCH}.dmg"
           rm -rf "$STAGE_DIR"
 
       - name: Collect desktop installers

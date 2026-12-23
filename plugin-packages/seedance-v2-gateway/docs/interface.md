@@ -113,7 +113,7 @@
   "id": "seedance-v2-gateway",
   "name": "Seedance v2 网关",
   "version": "1.0.0",
-  "author": "Seedance API / 影策",
+  "author": "Seedance API / 幕棱镜",
   "description": "适配 Seedance 网关 /v2/video/generate 与异步任务查询接口。",
   "documentation": "<当前插件的完整 documentation，由 README.md 与 docs/interface.md 拼接而成；为避免 JSON 递归，此处不重复展开正文。>",
   "permissions": [

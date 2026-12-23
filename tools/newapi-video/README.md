@@ -1,6 +1,6 @@
 # 宇熙和 Bobby 视频模型导入
 
-适配 QuantumNous/New API `v1.0.0-rc.52`。Root 管理员进入「渠道 → 编辑」后，在已保存的宇熙或 Bobby 影策视频渠道中点击「更新视频模型」。弹窗按当前渠道 ID 读取账号 `/v1/models`，与上游 `/api/pricing` 的视频目录取交集。
+适配 QuantumNous/New API `v1.0.0-rc.52`。Root 管理员进入「渠道 → 编辑」后，在已保存的宇熙或 Bobby 幕棱镜视频渠道中点击「更新视频模型」。弹窗按当前渠道 ID 读取账号 `/v1/models`，与上游 `/api/pricing` 的视频目录取交集。
 
 ## 构建和安装
 

@@ -125,7 +125,7 @@ Draft 创建必须使用 `draft=true` 与 `resolution=480p`。正式升级请求
   "id": "volcengine-ark-seedance-25",
   "name": "火山方舟 Seedance 2.5 官方视频生成",
   "version": "1.0.4",
-  "author": "Volcengine / 影策",
+  "author": "Volcengine / 幕棱镜",
   "description": "火山方舟官方 /api/v3 视频生成接口，支持 Seedance 2.5 的文本、图片、视频和音频全模态输入。",
   "permissions": [
     "generation.run",

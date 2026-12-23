@@ -237,7 +237,7 @@ pub fn run() {
         .plugin(tauri_plugin_autostart::init(tauri_plugin_autostart::MacosLauncher::LaunchAgent, Some(vec![])))
         .manage(state)
         .setup(|app| {
-            let show = MenuItem::with_id(app, "show", "打开影策 Bridge", true, None::<&str>)?;
+            let show = MenuItem::with_id(app, "show", "打开幕棱镜 Bridge", true, None::<&str>)?;
             let quit = MenuItem::with_id(app, "quit", "退出后台服务", true, None::<&str>)?;
             let menu = Menu::with_items(app, &[&show, &quit])?;
             let _tray = TrayIconBuilder::new()
@@ -282,7 +282,7 @@ pub fn run() {
             bridge_doctor,
         ])
         .build(tauri::generate_context!())
-        .expect("error while building Yingce Bridge desktop shell")
+        .expect("error while building Specta Bridge desktop shell")
         .run(move |_app, event| {
             if matches!(event, tauri::RunEvent::Exit) {
                 if let Ok(mut guard) = sidecar_ref.lock() {

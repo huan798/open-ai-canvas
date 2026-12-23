@@ -17,9 +17,9 @@ export function BrandLogo({ className, fallback, alt = "", theme = "auto" }: Bra
     const currentTheme = useActiveTheme();
     const source = appearanceLogoURL(appearance, theme === "auto" ? currentTheme : theme);
     const [failedSource, setFailedSource] = useState<string | null>(null);
-    if (!appearance.logoConfigured) return <>{fallback}</>;
-    // A configured custom logo must never fall through to the built-in brand
-    // when its file becomes unavailable. Keep its footprint neutral instead.
+    // 内置 Logo 现在也是彩色图片资源，默认与自定义 Logo 一样直接渲染图片；
+    // 仅在没有可用地址或图片加载失败时才使用 fallback。
+    if (!source) return <>{fallback}</>;
     if (failedSource === source) return <span className={cn("block", className)} aria-hidden="true" />;
     return (
         <img

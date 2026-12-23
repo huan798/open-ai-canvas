@@ -70,7 +70,7 @@ SEO 标题建议控制在 70 字符内，描述 200 字符内，关键词 300 �
 
 搜索引擎爬虫不执行前端 JS，所以 title、description、keywords、Open Graph、Twitter Card、canonical、theme-color 和站点图标必须出现在静态 HTML 中；前端只在客户端路由切换后写 DOM，覆盖不到首次抓取。
 
-- `web/index.html` 保留 `<!--site-metadata:start-->` 与 `<!--site-metadata:end-->` 包裹的标记块，块内是内置「影策」默认值。`vite build` 原样输出该块，后端不可用或直接预览 `dist` 时它仍是可抓取的降级页面。
+- `web/index.html` 保留 `<!--site-metadata:start-->` 与 `<!--site-metadata:end-->` 包裹的标记块，块内是内置「幕棱镜」默认值。`vite build` 原样输出该块，后端不可用或直接预览 `dist` 时它仍是可抓取的降级页面。
 - 后端 `handler/site_index.go` 在 `GET /` 与 `GET /index.html` 读取模板，把标记块替换为当前「站点及外观」：品牌名称、SEO 标题/描述/关键词、按请求 Host 与转发协议生成的 canonical 与 `og:url`、当前皮肤的 `theme-color`，以及图标链接。
 - 已上传自定义 Logo 时图标指向 `/brand-icon?v=<配置版本>`，由后端从外观资源输出 PNG / JPEG / WebP；未配置时使用内置 `favicon.ico`、`favicon-32x32.png` 与 `apple-touch-icon.png`。图标不能落在 `/api/` 下，`robots.txt` 只放行页面路径。
 - 管理员文案写入 HTML 前统一转义，品牌名或 SEO 文案不能破坏 head 结构。
@@ -96,7 +96,7 @@ SEO 标题建议控制在 70 字符内，描述 200 字符内，关键词 300 �
 
 ## 7. 验收清单
 
-- 全仓用户可见 `影策` 只允许出现在内置默认值和“恢复影策默认”动作。
+- 全仓用户可见 `幕棱镜` 只允许出现在内置默认值和“恢复幕棱镜默认”动作。
 - 自定义站点名同时进入注册邮件、密码重置邮件和继承型发件人名称。
 - 自定义品牌首次加载不闪现内置名称、Logo、视频封面或经典皮肤。
 - `classic` 不写任何覆盖变量，管理端和伪造请求都不能修改或删除；三套初始扩展主题可以编辑和删除。

@@ -75,7 +75,7 @@
   "id": "volcengine-ark-audio",
   "name": "火山方舟音频生成",
   "version": "1.0.0",
-  "author": "Volcengine / 影策",
+  "author": "Volcengine / 幕棱镜",
   "description": "火山方舟 Seed-Audio 1.5 同步音频生成接口，使用 Ark API Key。",
   "documentation": "<当前插件的完整 documentation，由 README.md 与 docs/interface.md 拼接而成；为避免 JSON 递归，此处不重复展开正文。>",
   "permissions": [

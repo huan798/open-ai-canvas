@@ -1,7 +1,7 @@
 const origins = ['https://yuxibox.xyz', 'https://newapi.bobby707.xyz', 'https://8ip8.com', 'https://sd25.app'];
 
 export const meta = {
-  apiVersion: 1, key: 'yingce-video', name: '影策视频渠道', version: '1.0.9',
+  apiVersion: 1, key: 'yingce-video', name: '幕棱镜视频渠道', version: '1.0.9',
   author: { name: 'Yingce' }, models: ['yingce-video-router'],
   protocols: ['openai_video'], fetchMode: 'per_task',
   channelConfig: { type: 'object', properties: {

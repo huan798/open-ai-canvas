@@ -30,14 +30,14 @@
   ],
   "providers": [
     {
-      "website": "https://api.yingce.tv/pricing",
+      "website": "https://tokensea.store/pricing",
       "startsAt": "2026-10-20T16:29:07+08:00",
       "permanent": true,
       "connection": {
-        "baseUrl": "https://api.yingce.tv"
+        "baseUrl": "https://tokensea.store"
       },
       "id": "yingce",
-      "name": "影策中转站 · 视频+生图",
+      "name": "Token Sea中转站 · 视频+生图",
       "tags": [
         "official",
         "video",
@@ -46,12 +46,12 @@
       "rank": 0,
       "summary": "8 个 Seedance 视频模型和 8 个生图模型。创建 API 令牌时请选择“图片+视频分组”。",
       "keyGuide": {
-        "url": "https://api.yingce.tv/console/token",
+        "url": "https://tokensea.store/console/token",
         "steps": [
-          "登录影策中转站 https://api.yingce.tv，进入控制台的“API 令牌”页面。",
+          "登录Token Sea中转站 https://tokensea.store，进入控制台的“API 令牌”页面。",
           "创建 API 令牌，分组选择“图片+视频分组”。",
-          "复制该 Key，在“影策中转站 · 视频+生图”渠道中填写；如启用模型限制，请勾选所需全部模型。",
-          "国模需要另建“国模”分组的 Key，并在“影策中转站 · 国模”渠道中单独填写。",
+          "复制该 Key，在“Token Sea中转站 · 视频+生图”渠道中填写；如启用模型限制，请勾选所需全部模型。",
+          "国模需要另建“国模”分组的 Key，并在“Token Sea中转站 · 国模”渠道中单独填写。",
           "Seedance 视频使用 newapi-channel-1 协议，按模型和分辨率按秒或按条计费。",
           "Nano Banana 系列使用 Gemini 生图，其他图片模型使用 OpenAI 生图；价格以模型广场为准。"
         ],
@@ -3368,14 +3368,14 @@
       ]
     },
     {
-      "website": "https://api.yingce.tv/pricing",
+      "website": "https://tokensea.store/pricing",
       "startsAt": "2026-10-20T16:29:07+08:00",
       "permanent": true,
       "connection": {
-        "baseUrl": "https://api.yingce.tv"
+        "baseUrl": "https://tokensea.store"
       },
       "id": "yingce-guomo",
-      "name": "影策中转站 · 国模",
+      "name": "Token Sea中转站 · 国模",
       "tags": [
         "official",
         "domestic",
@@ -3384,13 +3384,13 @@
       "rank": 1,
       "summary": "国模分组：DeepSeek、GLM 全部 3 个文本模型；创建令牌时请选择“国模”。",
       "keyGuide": {
-        "url": "https://api.yingce.tv/console/token",
+        "url": "https://tokensea.store/console/token",
         "steps": [
-          "登录影策中转站 https://api.yingce.tv，进入控制台的“API 令牌”页面。",
+          "登录Token Sea中转站 https://tokensea.store，进入控制台的“API 令牌”页面。",
           "创建一个独立 API Key（令牌），分组选择“国模”，用于 DeepSeek 和 GLM 文本模型。",
-          "复制该 Key，在“影策中转站 · 国模”渠道中填写；如启用模型限制，请勾选全部国模。",
-          "视频和生图需要另建“特惠分组”的 Key，并在“影策中转站 · 视频+生图”渠道中单独填写。",
-          "文本模型使用 OpenAI Chat Completions 协议，接口地址为 https://api.yingce.tv。",
+          "复制该 Key，在“Token Sea中转站 · 国模”渠道中填写；如启用模型限制，请勾选全部国模。",
+          "视频和生图需要另建“特惠分组”的 Key，并在“Token Sea中转站 · 视频+生图”渠道中单独填写。",
+          "文本模型使用 OpenAI Chat Completions 协议，接口地址为 https://tokensea.store。",
           "价格已计入“国模”分组 0.12 倍率，按每百万 Token 展示；实际计费以模型广场为准。"
         ],
         "promo": "国模请选择“国模”分组；输入、输出及缓存价格已计入该分组倍率。"
@@ -4601,7 +4601,7 @@
           "登录呆鹅兽，在 API 令牌页面创建令牌，选择 default 分组。",
           "将令牌填入此渠道。启用模型限制时，选中需要使用的推荐模型。",
           "N17 按分辨率和生成秒数计费。参考素材使用公网 HTTPS 直链，并在提示词中逐一引用。",
-          "N16 按实际输出 Token 计费，是否输入参考视频对应不同单价。时长和素材数量沿用影策的 Seedance 预设。",
+          "N16 按实际输出 Token 计费，是否输入参考视频对应不同单价。时长和素材数量沿用幕棱镜的 Seedance 预设。",
           "N18 支持文生图和参考图编辑，1K、2K、4K 均为每张 ¥0.008。"
         ]
       },

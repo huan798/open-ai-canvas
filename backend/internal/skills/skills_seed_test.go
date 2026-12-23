@@ -76,7 +76,7 @@ func TestCuratedSkillsSeedOfflineAndPreserveCatalogState(t *testing.T) {
 func TestInstalledDramaWorkflowUpgradeExposesStudioMethods(t *testing.T) {
 	svc, db := newCatalogTest(t)
 	const workflowID = "yingce-short-drama-workflow"
-	const oldBody = "# 影策短剧制作工作流\n\n制作短剧。\n"
+	const oldBody = "# 幕棱镜短剧制作工作流\n\n制作短剧。\n"
 	const segmentPath = "references/studio-segment-prompt.md"
 	const oldSegment = "按已定分镜写视频提示词。"
 	oldArchive, err := archiveFromZip(skillZip(t, map[string]string{"SKILL.md": oldBody, segmentPath: oldSegment}), "")
@@ -128,7 +128,7 @@ func TestInstalledDramaWorkflowUpgradeExposesStudioMethods(t *testing.T) {
 			t.Fatalf("writing method preview unreadable: %s, %v", path, err)
 		}
 	}
-	shipped, err := builtin.FS.ReadFile("影策短剧制作工作流/" + segmentPath)
+	shipped, err := builtin.FS.ReadFile("幕棱镜短剧制作工作流/" + segmentPath)
 	if err != nil {
 		t.Fatal(err)
 	}

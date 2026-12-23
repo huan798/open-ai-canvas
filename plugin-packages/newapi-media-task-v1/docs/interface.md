@@ -88,7 +88,7 @@
   "id": "newapi-media-task-v1",
   "name": "NewAPI Media Task Channel 1",
   "version": "2.0.2",
-  "author": "NewAPI / 影策",
+  "author": "NewAPI / 幕棱镜",
   "description": "NewAPI Media Task Channel 1 独立请求协议插件。",
   "documentation": "<当前插件的完整 documentation，由 README.md 与 docs/interface.md 拼接而成；为避免 JSON 递归，此处不重复展开正文。>",
   "permissions": [

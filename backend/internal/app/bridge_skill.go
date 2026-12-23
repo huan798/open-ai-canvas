@@ -14,12 +14,12 @@ func BridgeSkillMarkdown(serverOrigin string) string {
 	}
 	return fmt.Sprintf(`---
 name: yingce-bridge
-description: 通过 yingce-bridge 连接在线影策工作台（画布、素材、任务），并管理本地受控执行桥接。
+description: 通过 yingce-bridge 连接在线幕棱镜工作台（画布、素材、任务），并管理本地受控执行桥接。
 ---
 
 # yingce-bridge 使用技能
 
-本技能用于让本地 Agent（Claude Code、Codex CLI、Cursor、Windsurf 等）安全接入影策在线工作台（%s）。
+本技能用于让本地 Agent（Claude Code、Codex CLI、Cursor、Windsurf 等）安全接入幕棱镜在线工作台（%s）。
 
 ## 1. 检查安装与绑定状态
 
@@ -37,9 +37,9 @@ yingce-bridge doctor
 yingce-bridge login --server %s
 `+"```"+`
 
-并在浏览器打开配对页面核对服务域名与 Ed25519 公钥指纹后确认绑定。**绝不要向用户索要影策登录密码或 Cookie。**
+并在浏览器打开配对页面核对服务域名与 Ed25519 公钥指纹后确认绑定。**绝不要向用户索要幕棱镜登录密码或 Cookie。**
 
-## 2. 双向接入：通过 MCP 操作在线影策画布
+## 2. 双向接入：通过 MCP 操作在线幕棱镜画布
 
 推荐通过 stdio MCP 接入：
 
@@ -53,7 +53,7 @@ yingce-bridge login --server %s
 4. `+"`yingce_list_assets`"+`：列出当前账号素材元数据摘要。
 5. `+"`yingce_get_task`"+`：查询在线任务进度与状态。
 
-## 3. 让在线影策 Agent 调用本机（信任包络规则）
+## 3. 让在线幕棱镜 Agent 调用本机（信任包络规则）
 
 后台守护进程启动：
 
@@ -61,7 +61,7 @@ yingce-bridge login --server %s
 yingce-bridge start
 `+"```"+`
 
-（或直接使用桌面安装包 Yingce Bridge，关闭窗口后在系统托盘保活。）
+（或直接使用桌面安装包 Specta Bridge，关闭窗口后在系统托盘保活。）
 
 配置本地信任范围（仅在本机生效，云端无法越权扩大）：
 

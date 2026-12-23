@@ -223,7 +223,7 @@ func (s *Service) PreviewBridgePairing(userID, rawUserCode string) (*BridgePairi
 		return nil, err
 	}
 	if strings.TrimSpace(userID) == "" {
-		return nil, kernel.Unauthorized("请先登录影策账号")
+		return nil, kernel.Unauthorized("请先登录幕棱镜账号")
 	}
 	code := bridge.NormalizeUserCode(rawUserCode)
 	if !bridge.IsValidUserCode(code) {
@@ -266,7 +266,7 @@ func (s *Service) DecideBridgePairing(userID, rawUserCode, decision, deviceName 
 		return nil, err
 	}
 	if strings.TrimSpace(userID) == "" {
-		return nil, kernel.Unauthorized("请先登录影策账号")
+		return nil, kernel.Unauthorized("请先登录幕棱镜账号")
 	}
 	code := bridge.NormalizeUserCode(rawUserCode)
 	if !bridge.IsValidUserCode(code) {
@@ -615,8 +615,8 @@ func (s *Service) BridgeLatestRelease() BridgeReleaseManifest {
 				Arch:      "amd64",
 				Label:     "Windows 安装包 (64 位)",
 				Format:    "NSIS .exe",
-				Filename:  fmt.Sprintf("Yingce-Bridge_%s_x64-setup.exe", version),
-				URL:       fmt.Sprintf("%s/Yingce-Bridge_%s_x64-setup.exe", baseURL, version),
+				Filename:  fmt.Sprintf("Specta-Bridge_%s_x64-setup.exe", version),
+				URL:       fmt.Sprintf("%s/Specta-Bridge_%s_x64-setup.exe", baseURL, version),
 				SizeLabel: "约 18 MB",
 			},
 			{
@@ -624,8 +624,8 @@ func (s *Service) BridgeLatestRelease() BridgeReleaseManifest {
 				Arch:      "arm64",
 				Label:     "macOS Apple 芯片 (M1–M4)",
 				Format:    ".dmg",
-				Filename:  fmt.Sprintf("Yingce-Bridge_%s_aarch64.dmg", version),
-				URL:       fmt.Sprintf("%s/Yingce-Bridge_%s_aarch64.dmg", baseURL, version),
+				Filename:  fmt.Sprintf("Specta-Bridge_%s_aarch64.dmg", version),
+				URL:       fmt.Sprintf("%s/Specta-Bridge_%s_aarch64.dmg", baseURL, version),
 				SizeLabel: "约 16 MB",
 			},
 			{
@@ -633,8 +633,8 @@ func (s *Service) BridgeLatestRelease() BridgeReleaseManifest {
 				Arch:      "amd64",
 				Label:     "macOS Intel 芯片",
 				Format:    ".dmg",
-				Filename:  fmt.Sprintf("Yingce-Bridge_%s_x64.dmg", version),
-				URL:       fmt.Sprintf("%s/Yingce-Bridge_%s_x64.dmg", baseURL, version),
+				Filename:  fmt.Sprintf("Specta-Bridge_%s_x64.dmg", version),
+				URL:       fmt.Sprintf("%s/Specta-Bridge_%s_x64.dmg", baseURL, version),
 				SizeLabel: "约 17 MB",
 			},
 			{

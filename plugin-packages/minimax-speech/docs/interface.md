@@ -31,7 +31,7 @@
   "id": "minimax-speech",
   "name": "MiniMax 语音合成",
   "version": "1.0.0",
-  "author": "MiniMax / 影策",
+  "author": "MiniMax / 幕棱镜",
   "description": "MiniMax 同步文字转语音协议。",
   "permissions": [
     "generation.run",

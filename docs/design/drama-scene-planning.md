@@ -42,7 +42,7 @@
 - 原来的自动分集可将同一章拆成两集，但两集拿到相同章号。拆镜再次读取整章，只能借梗概区分事件和揭示时机。现在分镜、对白核对与补资产读取同一段节选。整集重拆仍会重建镜头和生成段，跨版本关联剧情还需要稳定的场与节拍标识。[本集取材](../../backend/internal/app/drama_source_excerpt.go) · [整集写入](../../backend/internal/repository/repository_drama.go#L909)
 - 分别用票号揭密、六人投票喜剧和无人空桥调用改造前的 `ScriptPrompt`，三者都收到了“聚焦三四张脸、避开账册小字”的指令。票号恰好是揭晓真相的依据，六人的不同选择恰好决定投票结果。通用提示现按本场必须让观众读懂的事实选镜。编译入口和样片分开验收。[素材合同](../../backend/internal/production/prompts.go) · [跨场景审阅回归](../../backend/internal/production/segment_review_test.go)
 - 将唯一的揭示句放到第 6000 个字符以后，改造前的 `PlanPrompt` 和 `ScriptPrompt` 会读到不同的章节范围。现在两步共用每章 12,000 字的制作上限。共享一章的每一集在章内用两段唯一原句定位一个连续区间，闪回或换视角可注明重访意图。超出上限的章先拆开。[分集范围校验](../../backend/internal/production/source_window.go) · [分集服务专项](../../backend/internal/app/drama_source_excerpt_test.go)
-- 旧段稿按包括标点的字符数估时，又要求演员在本镜按固定字速连续发声。这会挤压抢话、画外音、对白跨反应镜的选择。现在字速用于容量估算，拆镜根据表演给出时长，成片可用独立配音跨镜安排声音。[对白估时](../../backend/internal/production/storyboard.go) · [段稿编写](../../backend/internal/production/segment_writer.go) · [影策的分场写法](../../backend/builtin/影策短剧制作工作流/references/source-and-script.md)
+- 旧段稿按包括标点的字符数估时，又要求演员在本镜按固定字速连续发声。这会挤压抢话、画外音、对白跨反应镜的选择。现在字速用于容量估算，拆镜根据表演给出时长，成片可用独立配音跨镜安排声音。[对白估时](../../backend/internal/production/storyboard.go) · [段稿编写](../../backend/internal/production/segment_writer.go) · [幕棱镜的分场写法](../../backend/builtin/幕棱镜短剧制作工作流/references/source-and-script.md)
 
 ## 各阶段交付什么
 

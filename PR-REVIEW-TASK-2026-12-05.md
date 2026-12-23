@@ -1,6 +1,6 @@
-# Codex 任务：影策 Canvas 近两天 PR 评审
+# Codex 任务：幕棱镜 Canvas 近两天 PR 评审
 
-项目：影策（infinite-canvas），仓库 ddcat-ai/open-ai-canvas，本地目录 /Users/catdd/Desktop/work/infinite-canvas，主分支 main。
+项目：幕棱镜（infinite-canvas），仓库 ddcat-ai/open-ai-canvas，本地目录 /Users/catdd/Desktop/work/infinite-canvas，主分支 main。
 今天是 2026-12-05，北京时间 08:50。
 
 任务：只做评审和分析，禁止合并、禁止关闭 PR、禁止修改任何代码文件、禁止 push。只允许写一个报告文件。
@@ -8,7 +8,7 @@
 步骤：
 1. 用 curl 访问 GitHub API，列出仓库 ddcat-ai/open-ai-canvas 最近两天（2026-12-03 至 2026-12-05）新建或有更新的 PR，包括 open、closed、merged 状态。API：https://api.github.com/repos/ddcat-ai/open-ai-canvas/pulls?state=all&sort=updated&direction=desc&per_page=30 。注意不要用 gh，机器上没有 gh。
 2. 对每个符合时间的 PR，用 git fetch origin pull/<编号>/head 拿到分支，或用 curl 取 PR diff / files，实际看改了哪些文件、改了什么，不要只看标题猜。
-3. 结合本地 main 分支和项目定位（影策是 AI 影视与短剧创作工作台：小说改编、拆集、角色、分镜、视频生成、成片、无限画布）判断每个 PR 对产品的实际价值。
+3. 结合本地 main 分支和项目定位（幕棱镜是 AI 影视与短剧创作工作台：小说改编、拆集、角色、分镜、视频生成、成片、无限画布）判断每个 PR 对产品的实际价值。
 4. 把结果写成中文报告，保存到 /Users/catdd/Desktop/work/infinite-canvas/PR-REVIEW-2026-12-05.md，覆盖写这个文件。
 
 报告必须包含：

@@ -25,7 +25,7 @@ try {
     $Target = Join-Path $InstallDir "yingce-bridge.exe"
     Move-Item -Force -Path $BinPath -Destination $Target
     Write-Host "安装完成: $Target"
-    Write-Host "下一步: & `"$Target`" login --server <你的影策域名>"
+    Write-Host "下一步: & `"$Target`" login --server <你的幕棱镜域名>"
 } finally {
     Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $TmpDir
 }
