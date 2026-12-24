@@ -75,7 +75,9 @@
 /* 底：三段渐变 + 两团靛蓝/光谱紫径向光斑（对应预览稿 .pv-bg::after）；
    玻璃面只有背后有颜色可折射时才看得出来，不能只铺一层米白渐变。
    画布编辑器（spatial）用平色，不铺渐变，免得干扰节点判断。 */
-:root[data-skin="prism"] .app-user-workspace::before {
+/* 只挂在工作区根容器（user-layout 的 app-workspace-root）上：设置页等页面会复用 app-user-workspace
+   作为局部 token 作用域，不能让它们再生成第二层 fixed 背景覆盖页面静态内容。 */
+:root[data-skin="prism"] .app-user-workspace.app-workspace-root::before {
     content: "";
     position: fixed;
     inset: 0;
@@ -86,7 +88,7 @@
         var(--prism-canvas-grad);
 }
 /* 画布编辑器路由不带 app-spatial-workspace（其余产品页都带），用 :not() 精确命中编辑器。 */
-:root[data-skin="prism"] .app-user-workspace:not(.app-spatial-workspace)::before {
+:root[data-skin="prism"] .app-user-workspace.app-workspace-root:not(.app-spatial-workspace)::before {
     background: var(--prism-canvas);
 }
 /* prism 自带光场和粒子，隐藏旧的创作页极光，避免它的 frost 把粒子整体糊掉。 */
@@ -105,6 +107,7 @@
 :root[data-skin="prism"] .app-user-workspace .app-user-content,
 :root[data-skin="prism"] .app-user-workspace .app-workspace-grid,
 :root[data-skin="prism"] .app-user-workspace .workspace-route-content,
+:root[data-skin="prism"] .app-user-workspace .settings-page,
 :root[data-skin="prism"] .app-user-workspace .creation-empty-workspace {
     background: transparent !important;
 }

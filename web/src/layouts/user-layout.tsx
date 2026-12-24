@@ -116,7 +116,7 @@ export default function UserLayout({ children }: { children: ReactNode }) {
                 children
             ) : (
                 <div
-                    className={cn("app-user-workspace h-dvh overflow-hidden text-foreground", spatialWorkbench && "app-spatial-workspace", productWorkspace && "app-product-workspace")}
+                    className={cn("app-user-workspace app-workspace-root h-dvh overflow-hidden text-foreground", spatialWorkbench && "app-spatial-workspace", productWorkspace && "app-product-workspace")}
                     style={agentDocked ? { paddingRight: agentDock.width } : undefined}
                     data-agent-docked={agentDocked || undefined}
                 >
