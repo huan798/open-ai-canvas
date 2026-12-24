@@ -1,0 +1,170 @@
+/* 幕棱镜 · 自由画布材质（只换颜色、圆角、投影与玻璃；不改节点尺寸、连线、缩放、快捷键与面板布局） */
+
+html:root[data-skin="prism"] .app-user-workspace:not(.app-spatial-workspace) .app-workspace-stage,
+html:root[data-skin="prism"] .app-user-workspace:not(.app-spatial-workspace) .app-workspace-shell {
+    background: var(--prism-canvas) !important;
+}
+html:root[data-skin="prism"] .app-user-workspace:not(.app-spatial-workspace) [data-canvas-viewport] {
+    --canvas-selection-stroke: var(--prism-stroke-selected);
+    --canvas-selection-fill: var(--prism-tint-soft);
+}
+
+/* 顶栏：56 高玻璃底 + 发丝底线 */
+html:root[data-skin="prism"] .app-user-workspace:not(.app-spatial-workspace) {
+    --canvas-topbar-h: 56px;
+    --node-radius: var(--prism-r-card);
+    --panel-radius: var(--prism-r-card);
+    --dock-radius: var(--prism-r-card);
+    --dock-item-radius: var(--prism-r-control);
+    --dock-item-radius-labeled: var(--prism-r-control);
+}
+html:root[data-skin="prism"] .app-user-workspace:not(.app-spatial-workspace) .canvas-topbar {
+    background: var(--prism-glass-soft) !important;
+    border-bottom: 1px solid var(--prism-divider);
+    -webkit-backdrop-filter: blur(var(--prism-blur-panel)) saturate(130%);
+    backdrop-filter: blur(var(--prism-blur-panel)) saturate(130%);
+}
+html:root[data-skin="prism"] .app-user-workspace:not(.app-spatial-workspace) .canvas-topbar > .canvas-topbar-cluster {
+    --dock-surface: var(--prism-glass);
+    border-color: var(--prism-stroke-glass);
+    border-radius: var(--prism-r-card);
+    background: var(--prism-glass);
+    box-shadow: var(--prism-shadow-node), var(--prism-highlight);
+    -webkit-backdrop-filter: blur(var(--prism-blur-card)) saturate(130%);
+    backdrop-filter: blur(var(--prism-blur-card)) saturate(130%);
+}
+html:root[data-skin="prism"] .app-user-workspace:not(.app-spatial-workspace) .canvas-topbar-view-option,
+html:root[data-skin="prism"] .app-user-workspace:not(.app-spatial-workspace) .canvas-topbar-action {
+    border-radius: var(--prism-r-pill);
+}
+
+/* 工具托盘 / 浮动 dock / 缩放条 */
+html:root[data-skin="prism"] .app-user-workspace:not(.app-spatial-workspace) .canvas-bottom-dock {
+    --dock-surface: var(--prism-glass-strong);
+    --dock-border: var(--prism-stroke-glass);
+    --dock-shadow: var(--prism-shadow-node);
+    --dock-item-radius: var(--prism-r-control);
+    border-color: var(--prism-stroke-glass);
+    border-radius: var(--prism-r-card);
+    background: var(--prism-glass-strong);
+    box-shadow: var(--prism-shadow-node), var(--prism-highlight);
+    -webkit-backdrop-filter: blur(var(--prism-blur-card)) saturate(140%);
+    backdrop-filter: blur(var(--prism-blur-card)) saturate(140%);
+}
+html:root[data-skin="prism"] .app-user-workspace:not(.app-spatial-workspace) .canvas-floating-dock:not(.canvas-bottom-dock) {
+    --canvas-floating-dock-bg: var(--prism-glass-strong);
+    --dock-surface: var(--prism-glass-strong);
+    --dock-border: var(--prism-stroke-glass);
+    --dock-shadow: var(--prism-shadow-node);
+    --dock-item-radius: var(--prism-r-control);
+    border-radius: var(--prism-r-card);
+    background: var(--prism-glass-strong);
+    border: 1px solid var(--prism-stroke-glass);
+    -webkit-backdrop-filter: blur(var(--prism-blur-card)) saturate(140%);
+    backdrop-filter: blur(var(--prism-blur-card)) saturate(140%);
+}
+html:root[data-skin="prism"] .app-user-workspace:not(.app-spatial-workspace) .aceternity-dock-command {
+    border-radius: var(--prism-r-control);
+}
+html:root[data-skin="prism"] .app-user-workspace:not(.app-spatial-workspace) .aceternity-dock-command.is-active,
+html:root[data-skin="prism"] .app-user-workspace:not(.app-spatial-workspace) .aceternity-dock-command[aria-expanded="true"] {
+    background: var(--prism-tint);
+    color: var(--prism-indigo-text);
+}
+html:root[data-skin="prism"] .app-user-workspace:not(.app-spatial-workspace) .canvas-zoom-controls {
+    gap: 6px;
+}
+html:root[data-skin="prism"] .app-user-workspace:not(.app-spatial-workspace) :is(.canvas-view-pill, .canvas-view-help) {
+    --dock-surface: var(--prism-glass);
+    --dock-border: var(--prism-stroke-glass);
+    --dock-shadow: var(--prism-shadow-chip);
+    height: 36px;
+    border-color: var(--prism-stroke-glass);
+    border-radius: var(--prism-r-card-lg);
+    background: var(--prism-glass);
+    box-shadow: var(--prism-shadow-chip);
+    -webkit-backdrop-filter: blur(var(--prism-blur-media));
+    backdrop-filter: blur(var(--prism-blur-media));
+}
+html:root[data-skin="prism"] .app-user-workspace:not(.app-spatial-workspace) .canvas-view-pill > button {
+    border-radius: var(--prism-r-pill);
+}
+html:root[data-skin="prism"] .app-user-workspace:not(.app-spatial-workspace) .canvas-view-pill > button[aria-pressed="true"] {
+    background: var(--prism-tint);
+    color: var(--prism-indigo-text);
+}
+
+/* 工作区 / 属性面板：300 宽、blur24（宽度沿用既有布局） */
+html:root[data-skin="prism"] .canvas-workspace-panel {
+    background: var(--prism-glass-strong);
+    border-radius: var(--prism-r-card);
+    -webkit-backdrop-filter: blur(var(--prism-blur-panel)) saturate(130%);
+    backdrop-filter: blur(var(--prism-blur-panel)) saturate(130%);
+}
+html:root[data-skin="prism"] .canvas-workspace-corner {
+    border-radius: var(--prism-r-card);
+}
+html:root[data-skin="prism"] .canvas-node-inspector {
+    background: var(--prism-glass-strong);
+    color: var(--prism-text-body);
+}
+
+/* 节点卡：r16、玻璃底、1px 描边；选中 2px 主色 + 选中投影。内部不嵌套 blur。 */
+html:root[data-skin="prism"] .canvas-node-shell .node-element,
+html:root[data-skin="prism"] .canvas-node-shell > .node-element {
+    --node-radius: var(--prism-r-card);
+}
+html:root[data-skin="prism"] .canvas-node-shell {
+    border-radius: var(--prism-r-card);
+}
+html:root[data-skin="prism"] .canvas-node-shell:is([data-node-state="selected"], [data-node-state="focus"]) {
+    outline: 2px solid var(--prism-stroke-selected);
+    outline-offset: 0;
+    box-shadow: var(--prism-shadow-selected);
+}
+html:root[data-skin="prism"].dark .canvas-node-shell:is([data-node-state="selected"], [data-node-state="focus"]) {
+    outline: 2px solid var(--prism-stroke-selected);
+}
+html:root[data-skin="prism"] .canvas-node-external-header :is(button, span) {
+    font-family: var(--prism-font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--prism-text-sub);
+}
+
+/* 画布浮层 / 右键菜单：实底 + 玻璃描边 */
+html:root[data-skin="prism"] :is(.canvas-angle-panel, .canvas-context-panel, .canvas-node-toolbar-menu, .canvas-grid-split-picker) {
+    border-color: var(--prism-stroke-glass);
+    border-radius: var(--prism-r-card);
+    background: var(--prism-glass-solid);
+    box-shadow: var(--prism-shadow-panel);
+    -webkit-backdrop-filter: blur(var(--prism-blur-card)) saturate(130%);
+    backdrop-filter: blur(var(--prism-blur-card)) saturate(130%);
+}
+html:root[data-skin="prism"].dark :is(.canvas-angle-panel, .canvas-context-panel, .canvas-node-toolbar-menu, .canvas-grid-split-picker) {
+    background: var(--prism-float);
+}
+html:root[data-skin="prism"] .canvas-node-toolbar-dock {
+    --dock-surface: var(--prism-glass-strong);
+    --dock-border: var(--prism-stroke-glass);
+    --dock-shadow: var(--prism-shadow-node);
+    --dock-item-radius: var(--prism-r-control);
+    border-radius: var(--prism-r-card);
+}
+
+/* 降级：不支持 backdrop-filter 时用实色面 */
+@supports not (backdrop-filter: blur(1px)) {
+    html:root[data-skin="prism"] .app-user-workspace:not(.app-spatial-workspace) .canvas-bottom-dock,
+    html:root[data-skin="prism"] .app-user-workspace:not(.app-spatial-workspace) .canvas-floating-dock:not(.canvas-bottom-dock),
+    html:root[data-skin="prism"] .app-user-workspace:not(.app-spatial-workspace) :is(.canvas-view-pill, .canvas-view-help),
+    html:root[data-skin="prism"] .canvas-workspace-panel {
+        background: rgba(255, 255, 255, 0.94);
+    }
+    html:root[data-skin="prism"].dark .app-user-workspace:not(.app-spatial-workspace) .canvas-bottom-dock,
+    html:root[data-skin="prism"].dark .app-user-workspace:not(.app-spatial-workspace) .canvas-floating-dock:not(.canvas-bottom-dock),
+    html:root[data-skin="prism"].dark .app-user-workspace:not(.app-spatial-workspace) :is(.canvas-view-pill, .canvas-view-help),
+    html:root[data-skin="prism"].dark .canvas-workspace-panel,
+    html:root[data-skin="prism"].dark :is(.canvas-angle-panel, .canvas-context-panel, .canvas-node-toolbar-menu, .canvas-grid-split-picker) {
+        background: #101726;
+    }
+}

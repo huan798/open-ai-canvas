@@ -34,7 +34,7 @@ const (
 )
 
 const (
-	appearanceThemePackLibraryVersion       = 12
+	appearanceThemePackLibraryVersion       = 13
 	appearanceSchemaVersion                 = appearanceThemePackLibraryVersion
 	appearanceLogoMaxBytes            int64 = 5 << 20
 	appearancePosterMaxBytes          int64 = 10 << 20

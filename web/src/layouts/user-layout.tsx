@@ -3,11 +3,13 @@ import { useLocation } from "react-router";
 import { ConfigProvider } from "antd";
 
 import { AppWorkspaceShell } from "@/components/layout/app-top-nav";
+import { PrismBackdrop } from "@/components/layout/prism-backdrop";
 import { useAgentPanelDock } from "@/components/canvas/use-agent-panel-dock";
 import { cn } from "@/lib/utils";
 import { isSpatialWorkbenchPath, workspacePagePath } from "@/lib/workspace-routes";
 import { getWorkspaceAntThemeConfig } from "@/lib/app-theme";
 import { workspaceAgentPage } from "@/lib/agent-page-context";
+import { useEffectiveSkin } from "@/stores/use-appearance-preferences-store";
 import { useGlobalAgentStore } from "@/stores/use-global-agent-store";
 import { useUserStore } from "@/stores/use-user-store";
 import { TeamInvitationCenter } from "@/components/layout/team-invitation-center";
@@ -69,6 +71,8 @@ export default function UserLayout({ children }: { children: ReactNode }) {
     const agentDock = useAgentPanelDock();
     const agentDocked = Boolean(userId) && canvasEditor && agentDock.active;
     const creationWorkspace = pathname === "/" || pathname === "/create";
+    const skinId = useEffectiveSkin().id;
+    const prismBackdrop = skinId === "prism" && !canvasEditor;
     const wasCanvasEditorRef = useRef(canvasEditor);
     useLayoutEffect(() => {
         if (teamWorkspace) useGlobalAgentStore.getState().reset();
@@ -116,6 +120,7 @@ export default function UserLayout({ children }: { children: ReactNode }) {
                     style={agentDocked ? { paddingRight: agentDock.width } : undefined}
                     data-agent-docked={agentDocked || undefined}
                 >
+                    {prismBackdrop ? <PrismBackdrop /> : null}
                     <AppWorkspaceShell>{children}</AppWorkspaceShell>
                 </div>
             )}

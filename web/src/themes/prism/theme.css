@@ -1,0 +1,117 @@
+@import "./fonts.css";
+
+/* 幕棱镜 · 排版与通用材质补丁
+   颜色 / 圆角 / 按钮由皮肤数据与 tokens.css 负责，这里只补它们管不到的：字族、标题字号、
+   玻璃卡片配方、滚动条与选中色。所有规则都以 :root[data-skin="prism"] 开头。 */
+
+:root[data-skin="prism"] {
+    --prism-fs-display: 50px;
+    --prism-lh-display: 68px;
+    --prism-fs-page-title: 34px;
+    --prism-lh-page-title: 42px;
+    --prism-fs-section: 22px;
+    --prism-lh-section: 30px;
+    --prism-fs-title: 15px;
+    --prism-lh-title: 22px;
+    --prism-fs-button: 14px;
+    --prism-lh-button: 20px;
+    --prism-fs-label: 13px;
+    --prism-lh-label: 20px;
+    --prism-fs-body: 13px;
+    --prism-lh-body: 22px;
+    --prism-fs-caption: 12px;
+    --prism-lh-caption: 18px;
+    --prism-fs-micro: 11px;
+    --prism-lh-micro: 16px;
+    --prism-eye-letter: 0.08em; /* 眉标 JetBrains Mono 10/14 +8px ≈ 0.08em */
+}
+
+/* 页面标题：宋体字母（Prism Serif = Noto Serif SC 600）
+   基础工作区样式用 !important 把标题固定为 22px，这里同权重对位为 34/42。 */
+:root[data-skin="prism"] .app-page-header-title,
+:root[data-skin="prism"] .library-page .app-page-header h1 {
+    font-family: var(--prism-font-serif) !important;
+    font-weight: 600 !important;
+    font-size: var(--prism-fs-page-title) !important;
+    line-height: var(--prism-lh-page-title) !important;
+    letter-spacing: 0 !important;
+    color: var(--prism-text-strong) !important;
+}
+@media (max-width: 720px) {
+    :root[data-skin="prism"] .app-page-header-title,
+    :root[data-skin="prism"] .library-page .app-page-header h1 {
+        font-size: 26px !important;
+        line-height: 34px !important;
+    }
+}
+
+/* 页头说明与面包屑 */
+:root[data-skin="prism"] .app-page-header p {
+    color: var(--prism-text-sub);
+}
+:root[data-skin="prism"] .app-user-workspace .app-workspace-topbar-breadcrumb {
+    color: var(--prism-text-sub);
+}
+
+/* 眉标 / 等宽小字（P2 给页头加 <span class="prism-eyebrow"> 时直接用） */
+:root[data-skin="prism"] .prism-eyebrow {
+    font-family: var(--prism-font-mono);
+    font-size: 10px;
+    line-height: 14px;
+    font-weight: 500;
+    letter-spacing: var(--prism-eye-letter);
+    text-transform: uppercase;
+    color: var(--prism-indigo-ink);
+}
+:root[data-skin="prism"].dark .prism-eyebrow {
+    color: var(--prism-indigo-accent);
+}
+
+/* 滚动条 6px、滑块 3px 圆角 */
+:root[data-skin="prism"] .app-workspace-scroll::-webkit-scrollbar,
+:root[data-skin="prism"] .app-user-workspace ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+:root[data-skin="prism"] .app-workspace-scroll::-webkit-scrollbar-thumb,
+:root[data-skin="prism"] .app-user-workspace ::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    background: rgba(27, 27, 31, 0.16);
+}
+:root[data-skin="prism"].dark .app-workspace-scroll::-webkit-scrollbar-thumb,
+:root[data-skin="prism"].dark .app-user-workspace ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.18);
+}
+:root[data-skin="prism"] .app-workspace-scroll,
+:root[data-skin="prism"] .app-user-workspace {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(27, 27, 31, 0.16) transparent;
+}
+:root[data-skin="prism"].dark .app-workspace-scroll,
+:root[data-skin="prism"].dark .app-user-workspace {
+    scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+:root[data-skin="prism"] ::selection {
+    background: rgba(92, 102, 232, 0.2);
+}
+
+/* 降级：浏览器不支持 backdrop-filter 时按钮与玻璃面退到实色 */
+@supports not (backdrop-filter: blur(1px)) {
+    :root[data-skin="prism"] .ant-btn.ant-btn-color-default:is(.ant-btn-variant-outlined, .ant-btn-variant-dashed) {
+        background: #ffffff !important;
+    }
+    :root[data-skin="prism"].dark .ant-btn.ant-btn-color-default:is(.ant-btn-variant-outlined, .ant-btn-variant-dashed) {
+        background: #161c2b !important;
+    }
+}
+
+/* 追加到 web/src/themes/prism/theme.css 末尾
+   为什么需要：皮肤数据里 buttonRadius 上限是 32（后端校验），不能写 999；
+   而设计规范要求所有按钮是胶囊（r-pill）。所以皮肤里 buttonRadius 取 10（对齐控件 10px 圆角），
+   胶囊形状由下面这条作用域规则补上。 */
+:root[data-skin="prism"] .ant-btn,
+:root[data-skin="prism"] .app-workspace-topbar-icon-button,
+:root[data-skin="prism"] .app-workspace-icon-button {
+    border-radius: var(--prism-r-pill) !important;
+}

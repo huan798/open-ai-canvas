@@ -1,0 +1,395 @@
+/* 幕棱镜 · 技能库 / 素材库（沿用现有 rail + results / filter rail + grid 结构，只换材质与字阶） */
+
+/* 页头：列表页页头不使用通用玻璃条，保持通透，Serif 34 + 眉标 */
+html:root[data-skin="prism"] .app-user-workspace .library-page .app-page-header,
+html:root[data-skin="prism"] .app-user-workspace .library-page .studio-band .app-page-header {
+    background: transparent;
+    border-bottom: 0;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+html:root[data-skin="prism"] .app-user-workspace .assets-header-title-row h1 {
+    font-family: var(--prism-font-serif);
+    font-size: var(--prism-fs-page-title);
+    font-weight: 600;
+    line-height: var(--prism-lh-page-title);
+    letter-spacing: 0;
+    color: var(--prism-text-strong);
+}
+html:root[data-skin="prism"] .app-user-workspace .assets-header-title-row > span {
+    font-family: var(--prism-font-mono);
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--prism-text-muted);
+}
+html:root[data-skin="prism"] .app-user-workspace .skills-library-page .app-page-header > div > div::before,
+html:root[data-skin="prism"] .app-user-workspace .assets-library-header .assets-header-identity::before {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--prism-font-mono);
+    font-size: 10px;
+    line-height: 14px;
+    font-weight: 500;
+    letter-spacing: var(--prism-eye-letter);
+    text-transform: uppercase;
+    color: var(--prism-indigo-ink);
+}
+html:root[data-skin="prism"] .app-user-workspace .skills-library-page .app-page-header > div > div::before {
+    content: "SKILL LIBRARY · 资源";
+}
+html:root[data-skin="prism"] .app-user-workspace .assets-library-header .assets-header-identity::before {
+    content: "ASSET LIBRARY · 资产";
+}
+html:root[data-skin="prism"].dark .app-user-workspace .skills-library-page .app-page-header > div > div::before,
+html:root[data-skin="prism"].dark .app-user-workspace .assets-library-header .assets-header-identity::before {
+    color: var(--prism-indigo-accent);
+}
+html:root[data-skin="prism"] .app-user-workspace .assets-library-header {
+    border-bottom-color: var(--prism-divider);
+}
+
+/* 技能库左侧 rail：玻璃筛选面板 + 行高 34、r9、激活 tint + 主色字 */
+html:root[data-skin="prism"] .app-user-workspace .skills-rail {
+    padding: 12px;
+    border: 1px solid var(--prism-stroke-glass);
+    border-radius: var(--prism-r-card-lg);
+    background: var(--prism-glass-soft);
+    -webkit-backdrop-filter: blur(var(--prism-blur-card)) saturate(140%);
+    backdrop-filter: blur(var(--prism-blur-card)) saturate(140%);
+    box-shadow: var(--prism-shadow-node), var(--prism-highlight);
+}
+html:root[data-skin="prism"].dark .app-user-workspace .skills-rail {
+    border-color: var(--prism-stroke-glass-soft);
+    background: rgba(255, 255, 255, 0.05);
+}
+html:root[data-skin="prism"] .app-user-workspace .skills-rail-item {
+    height: 34px;
+    border-radius: var(--prism-r-control);
+    color: var(--prism-text-body);
+    font-size: var(--prism-fs-label);
+    font-weight: 400;
+}
+html:root[data-skin="prism"] .app-user-workspace .skills-rail-item:hover {
+    background: var(--prism-glass-soft);
+    color: var(--prism-text-strong);
+}
+html:root[data-skin="prism"] .app-user-workspace .skills-rail-item[aria-pressed="true"] {
+    background: var(--prism-tint-soft);
+    color: var(--prism-indigo-text);
+    font-weight: 500;
+}
+html:root[data-skin="prism"] .app-user-workspace .skills-rail-item[aria-pressed="true"] svg {
+    color: var(--prism-indigo-ink);
+}
+html:root[data-skin="prism"].dark .app-user-workspace .skills-rail-item[aria-pressed="true"] {
+    background: var(--prism-tint);
+    color: var(--prism-nav-active-fg);
+}
+html:root[data-skin="prism"].dark .app-user-workspace .skills-rail-item[aria-pressed="true"] svg {
+    color: var(--prism-nav-icon-active);
+}
+html:root[data-skin="prism"] .app-user-workspace .skills-rail-count {
+    font-family: var(--prism-font-mono);
+    font-size: 10.5px;
+    line-height: 14px;
+    color: var(--prism-text-muted);
+}
+html:root[data-skin="prism"] .app-user-workspace .collection-filter-label {
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--prism-text-muted);
+}
+html:root[data-skin="prism"] .app-user-workspace .skills-results-title h2 {
+    font-family: var(--prism-font-serif);
+    font-size: 22px;
+    line-height: 30px;
+    font-weight: 600;
+    color: var(--prism-text-strong);
+}
+html:root[data-skin="prism"] .app-user-workspace .skill-tile-grid {
+    gap: 16px;
+}
+
+/* 工具栏：搜索 / 选择器 / 密度 / 批量选择统一胶囊玻璃 */
+html:root[data-skin="prism"] .app-user-workspace .collection-toolbar .ant-input-affix-wrapper,
+html:root[data-skin="prism"] .app-user-workspace .collection-toolbar .ant-select,
+html:root[data-skin="prism"] .app-user-workspace .collection-toolbar .ant-btn:not(.ant-btn-primary):not(.ant-btn-dangerous) {
+    height: 36px;
+    border-radius: var(--prism-r-pill) !important;
+    border: 1px solid var(--prism-stroke-glass) !important;
+    background: var(--prism-glass) !important;
+    color: var(--prism-text-body);
+    -webkit-backdrop-filter: blur(var(--prism-blur-control));
+    backdrop-filter: blur(var(--prism-blur-control));
+}
+html:root[data-skin="prism"] .app-user-workspace .collection-toolbar .ant-input-affix-wrapper {
+    padding-inline: 14px;
+}
+html:root[data-skin="prism"] .app-user-workspace .collection-toolbar .ant-input-affix-wrapper:focus-within {
+    border-color: var(--prism-stroke-brand) !important;
+}
+html:root[data-skin="prism"] .app-user-workspace .collection-toolbar .ant-select-selector {
+    background: transparent !important;
+    border: 0 !important;
+}
+html:root[data-skin="prism"].dark .app-user-workspace .collection-toolbar .ant-input-affix-wrapper,
+html:root[data-skin="prism"].dark .app-user-workspace .collection-toolbar .ant-select,
+html:root[data-skin="prism"].dark .app-user-workspace .collection-toolbar .ant-btn:not(.ant-btn-primary):not(.ant-btn-dangerous) {
+    background: var(--prism-glass) !important;
+    border-color: var(--prism-stroke-glass-soft) !important;
+}
+
+/* 卡片：作品/技能 18r，素材 16r；玻璃底 + 白高光描边 + 靛蓝同色投影。
+   基础卡片规则在 @layer utilities 里带 !important，按层叠规则必须写进同一 layer 才能用 specificity 压回。 */
+@layer utilities {
+    html:root[data-skin="prism"] .app-user-workspace .product-collection-card,
+    html:root[data-skin="prism"] .app-user-workspace .skill-tile,
+    html:root[data-skin="prism"] .app-user-workspace .plugin-card,
+    html:root[data-skin="prism"] .app-user-workspace .canvas-collection-card {
+        border: 1px solid var(--prism-stroke-glass) !important;
+        border-radius: var(--prism-r-card-lg) !important;
+        background: var(--prism-glass-soft) !important;
+        -webkit-backdrop-filter: blur(var(--prism-blur-card)) saturate(150%);
+        backdrop-filter: blur(var(--prism-blur-card)) saturate(150%);
+        box-shadow: var(--prism-shadow-node), var(--prism-highlight) !important;
+        transition:
+            background-color 180ms ease,
+            border-color 180ms ease,
+            box-shadow 180ms ease;
+    }
+    html:root[data-skin="prism"] .app-user-workspace .product-collection-card:hover,
+    html:root[data-skin="prism"] .app-user-workspace .skill-tile:hover,
+    html:root[data-skin="prism"] .app-user-workspace .plugin-card:hover,
+    html:root[data-skin="prism"] .app-user-workspace .canvas-collection-card:hover,
+    html:root[data-skin="prism"] .app-user-workspace .product-collection-card:focus-within,
+    html:root[data-skin="prism"] .app-user-workspace .skill-tile:focus-within,
+    html:root[data-skin="prism"] .app-user-workspace .plugin-card:focus-within,
+    html:root[data-skin="prism"] .app-user-workspace .canvas-collection-card:focus-within {
+        background: var(--prism-glass-strong) !important;
+        border-color: var(--prism-stroke-brand) !important;
+        box-shadow: var(--prism-shadow-selected), var(--prism-highlight) !important;
+    }
+    html:root[data-skin="prism"].dark .app-user-workspace .product-collection-card,
+    html:root[data-skin="prism"].dark .app-user-workspace .skill-tile,
+    html:root[data-skin="prism"].dark .app-user-workspace .plugin-card,
+    html:root[data-skin="prism"].dark .app-user-workspace .canvas-collection-card {
+        border-color: var(--prism-stroke-glass-soft) !important;
+        background: var(--prism-glass) !important;
+    }
+    html:root[data-skin="prism"].dark .app-user-workspace .product-collection-card:hover,
+    html:root[data-skin="prism"].dark .app-user-workspace .skill-tile:hover,
+    html:root[data-skin="prism"].dark .app-user-workspace .plugin-card:hover,
+    html:root[data-skin="prism"].dark .app-user-workspace .canvas-collection-card:hover,
+    html:root[data-skin="prism"].dark .app-user-workspace .product-collection-card:focus-within,
+    html:root[data-skin="prism"].dark .app-user-workspace .skill-tile:focus-within,
+    html:root[data-skin="prism"].dark .app-user-workspace .plugin-card:focus-within,
+    html:root[data-skin="prism"].dark .app-user-workspace .canvas-collection-card:focus-within {
+        background: var(--prism-glass-strong) !important;
+    }
+    html:root[data-skin="prism"] .app-user-workspace .assets-library-grid .product-collection-card {
+        border-radius: var(--prism-r-card) !important;
+        background: var(--prism-glass-soft) !important;
+        -webkit-backdrop-filter: blur(var(--prism-blur-media)) saturate(150%);
+        backdrop-filter: blur(var(--prism-blur-media)) saturate(150%);
+    }
+    html:root[data-skin="prism"] .app-user-workspace .product-collection-card.is-selected,
+    html:root[data-skin="prism"] .app-user-workspace .skill-tile.is-selected {
+        outline: 2px solid var(--prism-stroke-selected);
+        outline-offset: 2px;
+    }
+}
+
+/* 技能卡：图标底 44 r13，类目色改用 prism 语义色 */
+html:root[data-skin="prism"] .app-user-workspace .skill-tile[data-accent="blue"] {
+    --category-accent: var(--prism-indigo-ink);
+    --category-tint: var(--prism-tint);
+}
+html:root[data-skin="prism"] .app-user-workspace .skill-tile[data-accent="violet"],
+html:root[data-skin="prism"] .app-user-workspace .skill-tile[data-accent="pink"] {
+    --category-accent: var(--prism-violet);
+    --category-tint: var(--prism-violet-tint);
+}
+html:root[data-skin="prism"] .app-user-workspace .skill-tile[data-accent="orange"] {
+    --category-accent: var(--prism-amber);
+    --category-tint: var(--prism-amber-tint);
+}
+html:root[data-skin="prism"] .app-user-workspace .skill-tile[data-accent="green"] {
+    --category-accent: var(--prism-green);
+    --category-tint: var(--prism-green-tint);
+}
+html:root[data-skin="prism"] .app-user-workspace .skill-tile[data-accent="cyan"] {
+    --category-accent: var(--prism-cyan);
+    --category-tint: var(--prism-cyan-tint);
+}
+html:root[data-skin="prism"] .app-user-workspace .skill-tile-glyph {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: var(--category-tint, var(--prism-tint));
+    color: var(--category-accent, var(--prism-indigo-ink));
+    font-size: 15px;
+}
+html:root[data-skin="prism"] .app-user-workspace .skill-tile-name {
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 700;
+    color: var(--prism-text-strong);
+}
+html:root[data-skin="prism"] .app-user-workspace .skill-tile-description {
+    color: var(--prism-text-sub);
+    font-size: 12px;
+    line-height: 18px;
+}
+html:root[data-skin="prism"] .app-user-workspace .skill-tile-chip {
+    height: 22px;
+    border-radius: var(--prism-r-pill);
+    background: var(--prism-glass-soft);
+    color: var(--prism-text-sub);
+}
+html:root[data-skin="prism"] .app-user-workspace .skill-tile-stat {
+    font-family: var(--prism-font-mono);
+    font-size: 11px;
+    color: var(--prism-text-muted);
+}
+html:root[data-skin="prism"] .app-user-workspace .skill-tile-add {
+    border-radius: var(--prism-r-pill);
+    border-color: var(--prism-stroke-glass);
+    background: var(--prism-glass);
+    color: var(--prism-text-strong);
+}
+html:root[data-skin="prism"] .app-user-workspace .skill-tile-add:hover:not(:disabled) {
+    background: var(--prism-glass-strong);
+    border-color: var(--prism-stroke-brand);
+}
+html:root[data-skin="prism"] .app-user-workspace .skill-tile-add[aria-pressed="true"] {
+    border-color: var(--prism-stroke-brand);
+    background: var(--prism-tint);
+    color: var(--prism-indigo-text);
+}
+
+/* 素材库筛选 rail：玻璃卡 + r9 行；激活 tint 底 + 主色字 */
+html:root[data-skin="prism"] .app-user-workspace .assets-collection-filters {
+    padding: 12px;
+    border: 1px solid var(--prism-stroke-glass);
+    border-radius: var(--prism-r-card-lg);
+    background: var(--prism-glass-soft);
+    -webkit-backdrop-filter: blur(var(--prism-blur-card)) saturate(140%);
+    backdrop-filter: blur(var(--prism-blur-card)) saturate(140%);
+    box-shadow: var(--prism-shadow-node), var(--prism-highlight);
+}
+html:root[data-skin="prism"].dark .app-user-workspace .assets-collection-filters {
+    border-color: var(--prism-stroke-glass-soft);
+    background: rgba(255, 255, 255, 0.05);
+}
+html:root[data-skin="prism"] .app-user-workspace .assets-filter-item {
+    border-radius: var(--prism-r-control);
+    height: 30px;
+    font-size: 12.5px;
+    color: var(--prism-text-sub);
+}
+html:root[data-skin="prism"] .app-user-workspace .assets-filter-item:hover {
+    background: var(--prism-glass-soft);
+    color: var(--prism-text-strong);
+}
+html:root[data-skin="prism"] .app-user-workspace .assets-filter-item.is-active {
+    background: var(--prism-tint-soft);
+    color: var(--prism-indigo-text);
+    font-weight: 500;
+}
+html:root[data-skin="prism"] .app-user-workspace .assets-filter-item.is-active:hover {
+    background: var(--prism-tint);
+    color: var(--prism-indigo-text);
+}
+html:root[data-skin="prism"].dark .app-user-workspace .assets-filter-item.is-active {
+    background: var(--prism-tint);
+    color: var(--prism-nav-active-fg);
+}
+html:root[data-skin="prism"] .app-user-workspace .assets-filter-count {
+    font-family: var(--prism-font-mono);
+    font-size: 10.5px;
+    background: var(--prism-well);
+    color: var(--prism-text-muted);
+}
+html:root[data-skin="prism"] .app-user-workspace .assets-filter-item.is-active .assets-filter-count {
+    background: var(--prism-tint);
+    color: var(--prism-indigo-text);
+}
+html:root[data-skin="prism"] .app-user-workspace .assets-collection-filters .collection-trash-entry {
+    border-top-color: var(--prism-divider);
+}
+html:root[data-skin="prism"] .app-user-workspace .assets-storage-usage-track {
+    border-radius: var(--prism-r-bar);
+    background: var(--prism-tint-soft);
+}
+html:root[data-skin="prism"] .app-user-workspace .assets-storage-usage-fill {
+    background: var(--prism-gradient);
+    border-radius: var(--prism-r-bar);
+}
+
+/* 素材卡：封面圆角、徽标、类型/分类标签 */
+html:root[data-skin="prism"] .app-user-workspace .asset-library-card .library-card-media {
+    border-radius: 12px;
+}
+html:root[data-skin="prism"] .app-user-workspace .assets-cover-badge {
+    border-radius: var(--prism-r-pill);
+    background: var(--prism-glass-solid);
+    color: var(--prism-text-strong);
+    font-size: 10.5px;
+    font-weight: 500;
+}
+html:root[data-skin="prism"] .app-user-workspace .assets-cover-badge.is-category {
+    background: var(--prism-glass-solid);
+    color: var(--prism-text-strong);
+}
+html:root[data-skin="prism"] .app-user-workspace .assets-cover-play {
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.88);
+    color: #141a2a;
+    box-shadow: var(--prism-shadow-float);
+}
+html:root[data-skin="prism"] .app-user-workspace .asset-collection-summary,
+html:root[data-skin="prism"] .app-user-workspace .asset-collection-source {
+    color: var(--prism-text-muted);
+}
+
+/* 分页：30px 圆钮；激活页用渐变深段白字 */
+html:root[data-skin="prism"] .app-user-workspace .app-pagination-bar {
+    border-color: var(--prism-divider);
+    background: transparent;
+}
+html:root[data-skin="prism"] .app-user-workspace .app-pagination-btn {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    border-radius: var(--prism-r-pill);
+    border: 1px solid var(--prism-stroke-glass);
+    background: var(--prism-glass);
+    color: var(--prism-text-body);
+    font-family: var(--prism-font-mono);
+    font-size: 11px;
+}
+html:root[data-skin="prism"] .app-user-workspace .app-pagination-btn:hover:not(:disabled):not(.is-active) {
+    background: var(--prism-glass-strong);
+    color: var(--prism-text-strong);
+}
+html:root[data-skin="prism"] .app-user-workspace .app-pagination-btn.is-active,
+html:root[data-skin="prism"] .app-user-workspace .app-pagination-btn.is-active:hover {
+    border-color: transparent;
+    background: linear-gradient(135deg, #4a57d6 0%, #5c66e8 100%);
+    color: #ffffff;
+}
+html:root[data-skin="prism"] .app-user-workspace .app-pagination-size.ant-select {
+    border-radius: var(--prism-r-pill) !important;
+}
+html:root[data-skin="prism"] .app-user-workspace .app-pagination-total {
+    color: var(--prism-text-muted);
+}
+
+/* 技能库 / 素材库其它列表工具条（Eagle 等沿用 library-toolbar 的页面） */
+html:root[data-skin="prism"] .app-user-workspace .library-page .library-toolbar .ant-input-affix-wrapper,
+html:root[data-skin="prism"] .app-user-workspace .library-page .library-toolbar .ant-select-selector,
+html:root[data-skin="prism"] .app-user-workspace .library-page .library-toolbar .ant-btn:not(.ant-btn-primary):not(.ant-btn-dangerous) {
+    border-radius: var(--prism-r-pill) !important;
+    background: var(--prism-glass) !important;
+}

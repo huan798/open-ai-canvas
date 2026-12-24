@@ -139,3 +139,12 @@
     background: color-mix(in srgb, var(--foreground) 5%, transparent) !important;
     box-shadow: none !important;
 }
+
+/* 幕棱镜：输入框 r10，占位字用皮肤变量；搜索/工具条胶囊由页面作用域再覆盖。 */
+html:root[data-skin="prism"] :where(.ant-input:not(textarea), .ant-input-affix-wrapper, .ant-input-number, .ant-input-number-affix-wrapper, .ant-otp-input),
+html:root[data-skin="prism"] :where(textarea.ant-input, .ant-input-textarea textarea.ant-input) {
+    border-radius: var(--prism-r-input) !important;
+}
+html:root[data-skin="prism"] :where(.ant-input, .ant-input-number-input)::placeholder {
+    color: var(--prism-placeholder) !important;
+}

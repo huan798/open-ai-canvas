@@ -46,10 +46,10 @@ func TestAppearanceDefaultsPreserveBuiltInBrand(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(adminAppearance.SkinThemes) != 6 || !adminAppearance.SkinThemes[0].Locked {
+	if len(adminAppearance.SkinThemes) != 7 || !adminAppearance.SkinThemes[0].Locked {
 		t.Fatalf("AdminAppearance() skin library = %#v", adminAppearance.SkinThemes)
 	}
-	if adminAppearance.SkinThemes[4].ID != "longying-ink" || adminAppearance.SkinThemes[5].ID != "yunhe-xianguan" {
+	if adminAppearance.SkinThemes[4].ID != "longying-ink" || adminAppearance.SkinThemes[5].ID != "yunhe-xianguan" || adminAppearance.SkinThemes[6].ID != "prism" {
 		t.Fatal("default skin library is missing the bundled theme packs")
 	}
 	if err := validateAppearanceSkinThemes(adminAppearance.SkinThemes, defaultAppearanceSkinID); err != nil {
@@ -79,7 +79,7 @@ func TestAppearanceAddsBundledSkinsToLegacyLibrary(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := append(legacy.SkinThemes, appearanceThemePackSkins[1])
+	want := append(legacy.SkinThemes, appearanceThemePackSkins[1], appearanceThemePackSkins[2])
 	if !slices.Equal(loaded.SkinThemes, want) || loaded.Public.ActiveSkin != installed {
 		t.Fatal("upgrade must append only the missing skin and keep the existing selection")
 	}

@@ -1,0 +1,149 @@
+/* 幕棱镜 · 页面级定点修正（web/src/themes/prism/pages.css）
+   旧样式里 `:root:not([data-skin="longying-ink"])` 会命中 prism；颜色大多走 --user-* 变量，
+   会自动跟随 prism。下面几处写死了旧蓝色/紫色字面值或与规范几何冲突，逐条压回。
+   ⚠ 页面样式比主题样式后加载：同优先级会被旧规则压回，统一用 `html:root[data-skin="prism"]`
+     （多一个 html 类型选择器，赢半级）；颜色字面值那几条带 !important 对齐。 */
+
+/* 外壳容器一律透明，让环境光场和粒子层透上来（高特异性压过 workspace-product 的 --user-page-bg 规则）。 */
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-shell,
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-main-row,
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-shell.is-spatial,
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-shell.is-spatial .app-workspace-stage,
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-shell.is-spatial .app-user-content,
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-shell.is-spatial .app-workspace-grid,
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-shell.is-spatial .workspace-route-content,
+html:root[data-skin="prism"] .app-user-workspace .app-user-content,
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-stage,
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-grid,
+html:root[data-skin="prism"] .app-user-workspace .workspace-route-content {
+    background: transparent !important;
+}
+
+/* 0 工作台顶栏：高特异性压回「用户工作区对齐」里 66% 底色与 18/20px 内边距 */
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-shell.is-spatial .app-workspace-topbar {
+    background: transparent !important;
+    padding-inline: 48px !important;
+    border-bottom: 1px solid var(--prism-divider) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+/* 1 充值钮（旧蓝紫底 + 深蓝字）→ 主按钮渐变 */
+html:root[data-skin="prism"] .app-workspace-shell.is-spatial .app-workspace-topbar-topup {
+    background: var(--prism-gradient) !important;
+    color: #ffffff !important;
+}
+/* 2 团队空间图标 / 3 角色徽标 / 4 统计图标（旧蓝紫字面值） */
+html:root[data-skin="prism"] .team-space-head .space-directory-icon {
+    border-color: var(--prism-stroke-brand);
+    background: linear-gradient(135deg, #8b96ff 0%, #a873ff 100%);
+    color: #ffffff;
+}
+html:root[data-skin="prism"] .team-role-pill.is-owner {
+    background: var(--prism-tint);
+    color: var(--prism-indigo-text);
+}
+html:root[data-skin="prism"] .team-stat-label svg {
+    color: var(--prism-indigo);
+}
+/* 5 短剧风格选中环（旧蓝紫字面值） */
+html:root[data-skin="prism"] .drama-style[data-active] {
+    box-shadow:
+        0 0 0 3px rgba(92, 102, 232, 0.18),
+        inset 0 0 0 1px var(--prism-stroke-brand);
+}
+/* 6 电商方向卡悬停边（旧蓝紫字面值） */
+html:root[data-skin="prism"] .commerce-direction-message .flylep-direction-card:hover,
+html:root[data-skin="prism"] .commerce-direction-message .flylep-direction-card.is-chosen {
+    border-color: var(--prism-stroke-brand);
+}
+/* 7 创作页极光球（旧蓝青云紫系）→ 靛蓝 / 光谱紫两团，只留两盏 */
+html:root[data-skin="prism"] .creation-aurora-orb.is-1,
+html:root[data-skin="prism"] .creation-aurora-backdrop.is-studio .creation-aurora-orb.is-1 {
+    background: radial-gradient(circle, rgba(92, 102, 232, 0.22), rgba(75, 87, 214, 0.08) 60%, transparent 78%);
+}
+html:root[data-skin="prism"] .creation-aurora-orb.is-2,
+html:root[data-skin="prism"] .creation-aurora-backdrop.is-studio .creation-aurora-orb.is-2 {
+    background: radial-gradient(circle, rgba(168, 115, 255, 0.2), rgba(140, 92, 224, 0.07) 60%, transparent 78%);
+}
+html:root[data-skin="prism"] .creation-aurora-orb.is-3,
+html:root[data-skin="prism"] .creation-aurora-backdrop.is-studio .creation-aurora-orb.is-3 {
+    background: radial-gradient(circle, rgba(92, 102, 232, 0.1), transparent 70%);
+}
+html:root[data-skin="prism"] .creation-aurora-orb.is-4,
+html:root[data-skin="prism"] .creation-aurora-backdrop.is-studio .creation-aurora-orb.is-4 {
+    background: radial-gradient(circle, rgba(168, 115, 255, 0.08), transparent 70%);
+}
+html:root[data-skin="prism"]:not(.dark) .creation-aurora-orb.is-1 {
+    background: radial-gradient(circle, rgba(92, 102, 232, 0.2), rgba(107, 120, 250, 0.06) 62%, transparent 78%);
+}
+html:root[data-skin="prism"]:not(.dark) .creation-aurora-orb.is-2 {
+    background: radial-gradient(circle, rgba(168, 115, 255, 0.17), rgba(181, 139, 255, 0.05) 62%, transparent 78%);
+}
+html:root[data-skin="prism"]:not(.dark) .creation-aurora-orb.is-3 {
+    background: radial-gradient(circle, rgba(92, 102, 232, 0.09), transparent 74%);
+}
+html:root[data-skin="prism"]:not(.dark) .creation-aurora-orb.is-4 {
+    background: radial-gradient(circle, rgba(168, 115, 255, 0.07), transparent 74%);
+}
+/* 8 导航激活字（旧深蓝 / 560）与激活底（旧蓝紫渐变） */
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-nav-link.is-active,
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-nav.is-collapsed .app-workspace-nav-link.is-active .app-workspace-nav-title {
+    color: var(--prism-nav-active-fg) !important;
+    font-weight: 700 !important;
+}
+html:root[data-skin="prism"].dark .app-user-workspace .app-workspace-nav-link.is-active,
+html:root[data-skin="prism"].dark .app-user-workspace .app-workspace-sidebar-nav.is-collapsed .app-workspace-nav-link.is-active .app-workspace-nav-title {
+    color: var(--prism-nav-active-fg) !important;
+}
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-nav-link.is-active .app-workspace-nav-icon {
+    color: var(--prism-nav-icon-active) !important;
+}
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-nav-active-pill {
+    background: var(--prism-nav-active-bg) !important;
+}
+/* 9 侧栏空间目录图标（旧蓝紫兜底） */
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-brand-row .space-directory-icon {
+    background: linear-gradient(135deg, #8b96ff 0%, #a873ff 100%) !important;
+    color: #ffffff !important;
+}
+/* 10 素材库/Eagle 工具条里的输入框：原强制 8px 圆角 → 统一胶囊，且去掉死板描边 */
+html:root[data-skin="prism"] .app-user-workspace .library-page .library-toolbar .ant-input-affix-wrapper,
+html:root[data-skin="prism"] .app-user-workspace .library-page .library-toolbar .ant-select-selector,
+html:root[data-skin="prism"] .app-user-workspace .library-page .library-toolbar .ant-btn:not(.ant-btn-primary):not(.ant-btn-dangerous) {
+    border-radius: var(--prism-r-pill) !important;
+    background: var(--prism-glass) !important;
+}
+
+/* 11 创作模式切换胶囊（旧深蓝 / 560 与蓝紫渐变指示器） */
+html:root[data-skin="prism"] .creation-mode-pill[aria-pressed="true"] {
+    color: var(--prism-indigo-text) !important;
+    font-weight: 600 !important;
+}
+html:root[data-skin="prism"].dark .creation-mode-pill[aria-pressed="true"] {
+    color: var(--prism-nav-active-fg) !important;
+}
+html:root[data-skin="prism"] .creation-mode-pill-indicator,
+html:root[data-skin="prism"]:not(.dark) .creation-mode-pill-indicator {
+    background: var(--prism-tint) !important;
+    box-shadow: inset 0 0 0 1px var(--prism-stroke-brand) !important;
+}
+
+/* 12 电商提示词聚焦与步骤点（旧蓝紫字面值，未加排除作用域） */
+html:root[data-skin="prism"] .ecs-prompt:focus-within {
+    border-color: var(--prism-stroke-brand) !important;
+    box-shadow: 0 0 0 3px rgba(92, 102, 232, 0.12) !important;
+}
+html:root[data-skin="prism"] .commerce-flow-step.is-current .commerce-flow-dot {
+    background: var(--prism-indigo) !important;
+    box-shadow: 0 0 0 3px var(--prism-tint) !important;
+}
+html:root[data-skin="prism"] .commerce-direction-message .flylep-direction-card:hover,
+html:root[data-skin="prism"] .commerce-direction-message .flylep-direction-card.is-chosen {
+    border-color: var(--prism-stroke-brand) !important;
+}
+
+/* 13 工作台旧蓝色选中态 */
+html:root[data-skin="prism"] .workbench-page .is-active,
+html:root[data-skin="prism"] .wb-shell .is-active {
+    border-color: var(--prism-stroke-brand);
+}

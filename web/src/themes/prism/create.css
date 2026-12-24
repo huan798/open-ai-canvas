@@ -1,0 +1,375 @@
+/* 幕棱镜 · 创作首页（只改材质、颜色、圆角、字阶，不动布局与交互） */
+
+html:root[data-skin="prism"] .creation-home {
+    --creation-accent: var(--prism-indigo);
+    --creation-bg: transparent;
+    --creation-surface: var(--prism-glass);
+    --creation-surface-muted: var(--prism-glass-soft);
+    --creation-surface-hover: var(--prism-glass-strong);
+    --creation-surface-selected: var(--prism-tint);
+    --creation-border: var(--prism-stroke-glass);
+    --creation-border-strong: var(--prism-stroke-brand);
+    --creation-text: var(--prism-text-strong);
+    --creation-muted: var(--prism-text-sub);
+    --creation-faint: var(--prism-text-faint);
+    background: transparent !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+/* 主标题：站酷小薇体艺术字体 52/70 +2px；副标题在 prism 下不显示 */
+html:root[data-skin="prism"] .app-user-workspace .creation-home .creation-start-heading h1 {
+    font-family: var(--prism-font-display);
+    font-size: 52px;
+    line-height: 70px;
+    font-weight: 400;
+    font-synthesis: none;
+    letter-spacing: 2px;
+    color: var(--prism-text-strong);
+}
+html:root[data-skin="prism"] .app-user-workspace .creation-home .creation-start-heading p {
+    display: none;
+}
+@media (max-width: 900px) {
+    html:root[data-skin="prism"] .app-user-workspace .creation-home .creation-start-heading h1 {
+        font-size: 40px;
+        line-height: 54px;
+    }
+}
+@media (max-width: 620px) {
+    html:root[data-skin="prism"] .app-user-workspace .creation-home .creation-start-heading h1 {
+        font-size: 30px;
+        line-height: 42px;
+        letter-spacing: 1px;
+    }
+}
+
+/* 创作输入区：玻璃面板 r24 + blur32 + 同色投影 */
+html:root[data-skin="prism"] .app-user-workspace .creation-home .creation-mode-card {
+    --creation-mode-card-radius: var(--prism-r-panel);
+    border: 1px solid var(--prism-stroke-glass);
+    background: var(--prism-glass);
+    -webkit-backdrop-filter: blur(var(--prism-blur-hero)) saturate(150%);
+    backdrop-filter: blur(var(--prism-blur-hero)) saturate(150%);
+    box-shadow: var(--prism-shadow-panel), var(--prism-highlight);
+}
+html:root[data-skin="prism"].dark .app-user-workspace .creation-home .creation-mode-card {
+    border-color: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: var(--prism-shadow-panel), var(--prism-highlight);
+}
+html:root[data-skin="prism"] .app-user-workspace .creation-home .creation-mode-card .creation-chat-composer {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+}
+html:root[data-skin="prism"] .app-user-workspace .creation-home .creation-mode-pills {
+    border-radius: var(--prism-r-pill);
+    background: var(--prism-glass-soft);
+    box-shadow: inset 0 0 0 1px var(--prism-stroke-glass);
+}
+html:root[data-skin="prism"] .app-user-workspace .creation-home .creation-mode-pill {
+    border-radius: var(--prism-r-pill);
+    color: var(--prism-text-sub);
+    font-size: var(--prism-fs-label);
+    line-height: var(--prism-lh-label);
+}
+html:root[data-skin="prism"] .app-user-workspace .creation-home .creation-chat-control:not([aria-pressed="true"]) {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--prism-stroke-glass);
+    border-radius: var(--prism-r-pill);
+}
+html:root[data-skin="prism"] .app-user-workspace .creation-home .creation-chat-control:not([aria-pressed="true"]):is(:hover, [aria-expanded="true"]) {
+    background: var(--prism-tint-soft);
+}
+html:root[data-skin="prism"] .app-user-workspace .creation-home .creation-submit.ant-btn .creation-submit-action {
+    border-radius: var(--prism-r-pill);
+    box-shadow: var(--prism-highlight), var(--prism-shadow-cta-sm);
+}
+
+/* 建议 / 路径卡 */
+html:root[data-skin="prism"] .app-user-workspace .creation-home .creation-empty-suggest {
+    --creation-suggest-card-bg: var(--prism-glass-soft);
+    border-radius: var(--prism-r-card-lg);
+    box-shadow: inset 0 0 0 1px var(--prism-stroke-glass);
+}
+html:root[data-skin="prism"] .app-user-workspace .creation-home .creation-empty-suggest .suggest-card {
+    border-radius: var(--prism-r-card-lg);
+    -webkit-backdrop-filter: blur(var(--prism-blur-card));
+    backdrop-filter: blur(var(--prism-blur-card));
+}
+html:root[data-skin="prism"] .app-user-workspace .creation-home .creation-empty-suggest .suggest-card:hover {
+    background: var(--prism-glass-strong);
+}
+html:root[data-skin="prism"] .app-user-workspace .creation-canvas-tile {
+    border-radius: var(--prism-r-card);
+    background: var(--prism-glass-soft);
+    box-shadow:
+        inset 0 0 0 1px var(--prism-stroke-glass),
+        var(--prism-shadow-node);
+}
+html:root[data-skin="prism"] .app-user-workspace .creation-canvas-tile:is(:hover, :focus-visible) {
+    background: var(--prism-glass-strong);
+}
+
+/* Bento：聚光卡 / 技能卡 / 矩阵格 */
+html:root[data-skin="prism"] .creation-bento-spotlight {
+    border-radius: var(--prism-r-card-lg);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    -webkit-backdrop-filter: blur(var(--prism-blur-card));
+    backdrop-filter: blur(var(--prism-blur-card));
+}
+html:root[data-skin="prism"] .creation-bento-spotlight-glaze {
+    background: radial-gradient(circle at 85% 20%, rgba(168, 115, 255, 0.34), transparent 55%), linear-gradient(115deg, rgba(16, 21, 38, 0.92) 0%, rgba(35, 42, 86, 0.58) 55%, rgba(92, 102, 232, 0.26) 100%);
+}
+html:root[data-skin="prism"] .creation-bento-spotlight-tag {
+    color: #c6ceff;
+}
+html:root[data-skin="prism"] .creation-bento-spotlight-tag::before {
+    background: var(--prism-gradient);
+}
+html:root[data-skin="prism"] .creation-bento-spotlight-cta {
+    border-radius: var(--prism-r-pill);
+}
+html:root[data-skin="prism"] .creation-bento-skills,
+html:root[data-skin="prism"] .creation-bento-tile {
+    border: 1px solid var(--prism-stroke-glass);
+    background: var(--prism-glass-soft);
+    -webkit-backdrop-filter: blur(var(--prism-blur-card)) saturate(140%);
+    backdrop-filter: blur(var(--prism-blur-card)) saturate(140%);
+    box-shadow: var(--prism-shadow-node), var(--prism-highlight);
+}
+html:root[data-skin="prism"] .creation-bento-skills {
+    border-radius: var(--prism-r-card-lg);
+}
+html:root[data-skin="prism"] .creation-bento-tile {
+    border-radius: var(--prism-r-card);
+}
+html:root[data-skin="prism"] .creation-bento-tile:hover {
+    background: var(--prism-glass-strong);
+}
+html:root[data-skin="prism"] .creation-bento-tile-thumb {
+    border-radius: var(--prism-r-tile);
+}
+html:root[data-skin="prism"] .creation-bento-tile-thumb.is-create,
+html:root[data-skin="prism"] .creation-bento-tile-thumb.is-icon {
+    background: var(--prism-tint);
+    color: var(--prism-indigo-ink);
+}
+html:root[data-skin="prism"] .creation-bento-skill-item {
+    border-radius: var(--prism-r-tile);
+}
+html:root[data-skin="prism"] .creation-bento-skill-item img {
+    border-radius: var(--prism-r-input);
+}
+
+/* 灵感 / 精选卡 */
+html:root[data-skin="prism"] .creation-featured-card {
+    border-radius: var(--prism-r-card-lg);
+    border: 1px solid var(--prism-stroke-glass);
+    background: var(--prism-glass-soft);
+    -webkit-backdrop-filter: blur(var(--prism-blur-card));
+    backdrop-filter: blur(var(--prism-blur-card));
+    box-shadow: var(--prism-shadow-node);
+}
+html:root[data-skin="prism"] .creation-featured-card .creation-featured-media {
+    border-radius: calc(var(--prism-r-card-lg) - 1px);
+}
+html:root[data-skin="prism"] .creation-inspiration-filters button {
+    border-radius: var(--prism-r-pill);
+    box-shadow: inset 0 0 0 1px var(--prism-stroke-glass);
+    background: var(--prism-glass-soft);
+    color: var(--prism-text-body);
+}
+html:root[data-skin="prism"] .creation-inspiration-filters button:hover {
+    background: var(--prism-glass-strong);
+}
+html:root[data-skin="prism"] .creation-inspiration-filters button[aria-pressed="true"] {
+    background: var(--prism-tint);
+    color: var(--prism-indigo-text);
+    box-shadow: inset 0 0 0 1px var(--prism-stroke-brand);
+    font-weight: 500;
+}
+html:root[data-skin="prism"] .creation-inspiration-overlay {
+    border-radius: var(--prism-r-pill);
+    background: var(--prism-glass-solid);
+    color: var(--prism-text-strong);
+}
+html:root[data-skin="prism"] .creation-aurora-frost {
+    background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--prism-canvas) 32%, transparent) 44%, transparent 92%);
+    -webkit-backdrop-filter: blur(36px) saturate(130%);
+    backdrop-filter: blur(36px) saturate(130%);
+}
+
+/* ===== 第二轮：真实 DOM 的首页材质与排版（inspiration hall / featured works） ===== */
+html:root[data-skin="prism"] .app-user-workspace .creation-home .creation-start-heading {
+    margin-bottom: 26px;
+}
+html:root[data-skin="prism"] .app-user-workspace .creation-home .creation-mode-card {
+    background: rgba(255, 255, 255, 0.42);
+    border-color: rgba(255, 255, 255, 0.8);
+    box-shadow:
+        0 24px 60px -18px rgba(46, 54, 150, 0.28),
+        0 4px 16px rgba(30, 41, 72, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+html:root[data-skin="prism"].dark .app-user-workspace .creation-home .creation-mode-card {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.18);
+}
+html:root[data-skin="prism"] .app-user-workspace .creation-home .creation-bento-skills,
+html:root[data-skin="prism"] .app-user-workspace .creation-home .creation-bento-tile {
+    background: rgba(255, 255, 255, 0.36);
+    border-color: rgba(255, 255, 255, 0.86);
+    box-shadow:
+        0 14px 32px -12px rgba(46, 54, 150, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+html:root[data-skin="prism"].dark .app-user-workspace .creation-home .creation-bento-skills,
+html:root[data-skin="prism"].dark .app-user-workspace .creation-home .creation-bento-tile {
+    background: rgba(255, 255, 255, 0.055);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow:
+        0 18px 40px -16px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+html:root[data-skin="prism"] .app-user-workspace .creation-home .creation-bento-tile:hover,
+html:root[data-skin="prism"] .app-user-workspace .creation-home .creation-bento-skills:hover {
+    background: rgba(255, 255, 255, 0.5);
+    border-color: var(--prism-stroke-brand);
+}
+html:root[data-skin="prism"].dark .app-user-workspace .creation-home .creation-bento-tile:hover,
+html:root[data-skin="prism"].dark .app-user-workspace .creation-home .creation-bento-skills:hover {
+    background: rgba(255, 255, 255, 0.085);
+}
+
+/* 灵感大厅（真实组件 pages/inspirations） */
+html:root[data-skin="prism"] .app-user-workspace .inspiration-hall {
+    color: var(--prism-text-body);
+}
+html:root[data-skin="prism"] .app-user-workspace .inspiration-hall-header h2 {
+    font-family: var(--prism-font-serif);
+    font-size: var(--prism-fs-section);
+    line-height: var(--prism-lh-section);
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--prism-text-strong);
+}
+html:root[data-skin="prism"] .app-user-workspace .inspiration-hall-toolbar .app-segmented {
+    border: 1px solid var(--prism-stroke-glass);
+    background: var(--prism-glass-soft) !important;
+    -webkit-backdrop-filter: blur(var(--prism-blur-control));
+    backdrop-filter: blur(var(--prism-blur-control));
+}
+html:root[data-skin="prism"] .app-user-workspace .inspiration-hall-actions .ant-btn {
+    border: 1px solid var(--prism-stroke-glass) !important;
+    background: var(--prism-glass-soft) !important;
+    color: var(--prism-text-body) !important;
+    -webkit-backdrop-filter: blur(var(--prism-blur-control));
+    backdrop-filter: blur(var(--prism-blur-control));
+}
+html:root[data-skin="prism"] .app-user-workspace .inspiration-hall-actions .ant-btn:hover {
+    background: var(--prism-glass-strong) !important;
+    border-color: var(--prism-stroke-brand) !important;
+}
+html:root[data-skin="prism"] .app-user-workspace .inspiration-hall-search.ant-input-affix-wrapper {
+    height: 36px;
+    border: 1px solid var(--prism-stroke-glass) !important;
+    border-radius: var(--prism-r-pill);
+    background: var(--prism-glass-soft) !important;
+    -webkit-backdrop-filter: blur(var(--prism-blur-control));
+    backdrop-filter: blur(var(--prism-blur-control));
+}
+html:root[data-skin="prism"] .app-user-workspace .inspiration-hall-search.ant-input-affix-wrapper:focus-within {
+    border-color: var(--prism-stroke-brand) !important;
+    background: var(--prism-glass-strong) !important;
+    outline: none !important;
+}
+html:root[data-skin="prism"] .app-user-workspace .inspiration-gallery {
+    gap: 14px;
+}
+html:root[data-skin="prism"] .app-user-workspace .inspiration-card {
+    padding: 6px;
+    border: 1px solid var(--prism-stroke-glass);
+    border-radius: var(--prism-r-card);
+    background: var(--prism-glass-soft);
+    -webkit-backdrop-filter: blur(var(--prism-blur-card)) saturate(150%);
+    backdrop-filter: blur(var(--prism-blur-card)) saturate(150%);
+    box-shadow:
+        0 14px 34px -14px rgba(46, 54, 150, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease;
+}
+html:root[data-skin="prism"] .app-user-workspace .inspiration-card:hover,
+html:root[data-skin="prism"] .app-user-workspace .inspiration-card:focus-within {
+    border-color: var(--prism-stroke-brand);
+    background: var(--prism-glass-strong);
+    box-shadow:
+        0 18px 42px -14px rgba(46, 54, 150, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    transform: translateY(-2px);
+}
+html:root[data-skin="prism"].dark .app-user-workspace .inspiration-card {
+    background: rgba(255, 255, 255, 0.055);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow:
+        0 18px 40px -16px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+html:root[data-skin="prism"].dark .app-user-workspace .inspiration-card:hover,
+html:root[data-skin="prism"].dark .app-user-workspace .inspiration-card:focus-within {
+    background: rgba(255, 255, 255, 0.085);
+    border-color: var(--prism-stroke-brand);
+}
+html:root[data-skin="prism"] .app-user-workspace .inspiration-card-cover,
+html:root[data-skin="prism"] .app-user-workspace .inspiration-card-open {
+    border-radius: 11px;
+}
+html:root[data-skin="prism"] .app-user-workspace .inspiration-card-source,
+html:root[data-skin="prism"] .app-user-workspace .inspiration-card-new {
+    border-radius: var(--prism-r-pill);
+    background: var(--prism-glass-solid);
+    color: var(--prism-text-strong);
+    -webkit-backdrop-filter: blur(var(--prism-blur-control));
+    backdrop-filter: blur(var(--prism-blur-control));
+}
+html:root[data-skin="prism"] .app-user-workspace .inspiration-card-new {
+    background: var(--prism-gradient);
+    color: #ffffff;
+}
+html:root[data-skin="prism"] .app-user-workspace .inspiration-chip {
+    border-radius: var(--prism-r-pill);
+    background: var(--prism-glass-soft);
+    color: var(--prism-text-sub);
+}
+html:root[data-skin="prism"] .app-user-workspace .inspiration-chip[aria-pressed="true"] {
+    background: var(--prism-tint);
+    color: var(--prism-indigo-text);
+}
+
+/* 兜底：旧版创作首页 featured works 卡片（登录/空态其它分支） */
+html:root[data-skin="prism"] .app-user-workspace .creation-featured-heading h2 {
+    font-family: var(--prism-font-serif);
+    font-size: var(--prism-fs-section) !important;
+    line-height: var(--prism-lh-section) !important;
+    letter-spacing: 0 !important;
+    color: var(--prism-text-strong) !important;
+}
+html:root[data-skin="prism"] .app-user-workspace .creation-featured-card {
+    border: 1px solid var(--prism-stroke-glass) !important;
+    border-radius: var(--prism-r-card-lg) !important;
+    background: var(--prism-glass-soft) !important;
+    -webkit-backdrop-filter: blur(var(--prism-blur-card)) saturate(150%);
+    backdrop-filter: blur(var(--prism-blur-card)) saturate(150%);
+    box-shadow: var(--prism-shadow-node), var(--prism-highlight) !important;
+}
+html:root[data-skin="prism"] .app-user-workspace .creation-featured-card:hover,
+html:root[data-skin="prism"] .app-user-workspace .creation-featured-card:focus-visible {
+    border-color: var(--prism-stroke-brand) !important;
+    background: var(--prism-glass-strong) !important;
+    box-shadow: var(--prism-shadow-selected), var(--prism-highlight) !important;
+}

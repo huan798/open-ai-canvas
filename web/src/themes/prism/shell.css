@@ -1,0 +1,517 @@
+/* 幕棱镜 · 工作区外壳
+   为什么很多条带 !important：globals.css（用户工作区重设计区）与 workspace-product.css 里有一组
+   「用户工作区对齐」规则用 !important 写死了侧栏底、顶栏底、导航字号字重等；
+   这里逐条对位压回。所有规则都限定在 :root[data-skin="prism"] 下，不影响 classic / 龙影 / 云鹤。 */
+
+:root[data-skin="prism"] .app-user-workspace,
+:root[data-skin="prism"] .app-user-overlays {
+    --user-page-bg: #f1f0ea;
+    --user-surface: rgba(255, 255, 255, 0.62);
+    --user-surface-raised: rgba(255, 255, 255, 0.86);
+    --user-surface-muted: rgba(255, 255, 255, 0.44);
+    --user-surface-hover: rgba(255, 255, 255, 0.74);
+    --user-control-pressed: rgba(255, 255, 255, 0.88);
+    --user-border: rgba(27, 29, 38, 0.08);
+    --user-border-strong: rgba(27, 29, 38, 0.14);
+    --user-ink: #1b1d26;
+    --user-ink-muted: #5f6373;
+    --user-ink-soft: #8b90a8;
+    --user-accent: #4b57d6;
+    --user-accent-soft: rgba(92, 102, 232, 0.12);
+    --user-shadow-card: 0 12px 28px -8px rgba(92, 102, 209, 0.12);
+    --user-shadow-hover: 0 16px 36px -8px rgba(92, 102, 232, 0.22);
+    --user-radius-card: 16px;
+    --user-radius-control: 10px;
+    --user-radius-button: 10px;
+
+    /* 外壳透明化：底色交给 ::before 的渐变 + 粒子层 */
+    --workspace-canvas: transparent;
+    --workspace-page: transparent;
+    --workspace-navigation: transparent;
+    --workspace-content: transparent;
+    --workspace-sidebar: transparent;
+    --workspace-surface: rgba(255, 255, 255, 0.62);
+    --workspace-surface-strong: rgba(255, 255, 255, 0.86);
+    --workspace-border: rgba(27, 29, 38, 0.08);
+    --workspace-border-strong: rgba(27, 29, 38, 0.14);
+    --workspace-accent: #4b57d6;
+    --workspace-accent-soft: rgba(92, 102, 232, 0.12);
+    --workspace-nav-active-bg: var(--prism-nav-active-bg);
+    --workspace-nav-active-hover-bg: rgba(92, 102, 232, 0.12);
+    --workspace-sidebar-width: 232px;
+    --workspace-sidebar-nav-width: 232px;
+    --workspace-reference-sidebar: 232px;
+    --workspace-reference-row: 36px;
+    --workspace-reference-topbar: 56px;
+}
+
+:root[data-skin="prism"].dark .app-user-workspace,
+:root[data-skin="prism"].dark .app-user-overlays {
+    --user-page-bg: #0a1020;
+    --user-surface: rgba(255, 255, 255, 0.06);
+    --user-surface-raised: rgba(255, 255, 255, 0.08);
+    --user-surface-muted: rgba(255, 255, 255, 0.045);
+    --user-surface-hover: rgba(255, 255, 255, 0.1);
+    --user-control-pressed: rgba(255, 255, 255, 0.13);
+    --user-border: rgba(255, 255, 255, 0.1);
+    --user-border-strong: rgba(255, 255, 255, 0.14);
+    --user-ink: #f0f3ff;
+    --user-ink-muted: #a4aece;
+    --user-ink-soft: #7a85a8;
+    --user-accent: #8e9bff;
+    --user-accent-soft: rgba(140, 153, 255, 0.16);
+    --user-shadow-card: 0 12px 28px -8px rgba(0, 0, 0, 0.45);
+    --user-shadow-hover: 0 16px 36px -8px rgba(77, 87, 219, 0.4);
+    --workspace-surface: rgba(255, 255, 255, 0.06);
+    --workspace-surface-strong: rgba(255, 255, 255, 0.08);
+    --workspace-border: rgba(255, 255, 255, 0.1);
+    --workspace-border-strong: rgba(255, 255, 255, 0.14);
+    --workspace-accent: #8e9bff;
+    --workspace-accent-soft: rgba(140, 153, 255, 0.16);
+    --workspace-nav-active-bg: var(--prism-nav-active-bg);
+    --workspace-nav-active-hover-bg: rgba(140, 153, 255, 0.16);
+}
+
+/* 底：三段渐变 + 两团靛蓝/光谱紫径向光斑（对应预览稿 .pv-bg::after）；
+   玻璃面只有背后有颜色可折射时才看得出来，不能只铺一层米白渐变。
+   画布编辑器（spatial）用平色，不铺渐变，免得干扰节点判断。 */
+:root[data-skin="prism"] .app-user-workspace::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(640px 460px at 64% 26%, var(--prism-orb-indigo), transparent 72%), radial-gradient(580px 420px at 80% 72%, var(--prism-orb-violet), transparent 74%), radial-gradient(520px 360px at 24% 80%, var(--prism-orb-cyan), transparent 76%),
+        var(--prism-canvas-grad);
+}
+/* 画布编辑器路由不带 app-spatial-workspace（其余产品页都带），用 :not() 精确命中编辑器。 */
+:root[data-skin="prism"] .app-user-workspace:not(.app-spatial-workspace)::before {
+    background: var(--prism-canvas);
+}
+/* prism 自带光场和粒子，隐藏旧的创作页极光，避免它的 frost 把粒子整体糊掉。 */
+:root[data-skin="prism"] .creation-aurora-backdrop {
+    display: none !important;
+}
+:root[data-skin="prism"] .app-user-workspace > .app-workspace-shell {
+    position: relative;
+    z-index: 1;
+}
+
+/* 当前用户工作区重设计区用不透明的 --user-page-bg 给这些容器上底色；prism 下让出底图与粒子层。
+   只放行外壳容器，侧栏、卡片、弹层仍使用各自玻璃/实底。 */
+:root[data-skin="prism"] .app-user-workspace .app-workspace-shell,
+:root[data-skin="prism"] .app-user-workspace .app-workspace-stage,
+:root[data-skin="prism"] .app-user-workspace .app-user-content,
+:root[data-skin="prism"] .app-user-workspace .app-workspace-grid,
+:root[data-skin="prism"] .app-user-workspace .workspace-route-content,
+:root[data-skin="prism"] .app-user-workspace .creation-empty-workspace {
+    background: transparent !important;
+}
+:root[data-skin="prism"] .app-user-workspace .app-workspace-main-row {
+    background: transparent !important;
+}
+
+/* 侧栏 232px 毛玻璃 + 1px 高光描边（原样式用 !important 写死底色，这里同权重对位） */
+:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar {
+    width: var(--workspace-reference-sidebar) !important;
+    flex-basis: var(--workspace-reference-sidebar) !important;
+    background: var(--prism-glass) !important;
+    -webkit-backdrop-filter: blur(var(--prism-blur-panel)) saturate(130%);
+    backdrop-filter: blur(var(--prism-blur-panel)) saturate(130%);
+    border-right: 1px solid var(--prism-stroke-glass) !important;
+}
+:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-nav {
+    background: transparent !important;
+    font-family: var(--prism-font-sans) !important;
+}
+:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-scroll-area:not(.is-collapsed) {
+    padding: 10px 12px 14px !important;
+    gap: 14px !important;
+}
+:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-footer {
+    padding: 10px 12px 14px !important;
+    border-top: 0 !important;
+}
+/* 侧栏搜索入口：复用现有命令面板（onOpenSearch），只在 prism 显示；base 规则在 workspace-product.css 里默认隐藏。 */
+:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 12px 10px;
+    height: 34px;
+    flex: none;
+    padding: 0 10px 0 12px;
+    border: 1px solid var(--prism-stroke-glass);
+    border-radius: var(--prism-r-input);
+    background: var(--prism-glass-soft);
+    color: var(--prism-text-muted);
+    font-family: var(--prism-font-sans);
+    font-size: 13px;
+    line-height: 18px;
+    text-align: left;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(var(--prism-blur-control));
+    backdrop-filter: blur(var(--prism-blur-control));
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        color 150ms ease;
+}
+:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-search:hover {
+    border-color: var(--prism-stroke-brand);
+    background: var(--prism-glass-strong);
+    color: var(--prism-text-strong);
+}
+:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-search:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-search svg {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+    opacity: 0.8;
+}
+:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-search-label {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-search-key {
+    flex: 0 0 auto;
+    font-family: var(--prism-font-mono);
+    font-size: 10px;
+    line-height: 14px;
+    color: var(--prism-text-muted);
+}
+/* 侧栏底座卡片：存储 / 用户信息收进一张玻璃卡 */
+:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-account {
+    padding: 10px;
+    border: 1px solid var(--prism-stroke-glass);
+    border-radius: var(--prism-r-node);
+    background: var(--prism-glass-soft);
+    -webkit-backdrop-filter: blur(var(--prism-blur-card)) saturate(140%);
+    backdrop-filter: blur(var(--prism-blur-card)) saturate(140%);
+    box-shadow: var(--prism-highlight), var(--prism-shadow-node);
+}
+:root[data-skin="prism"].dark .app-user-workspace .app-workspace-sidebar-account {
+    border-color: var(--prism-stroke-glass-soft);
+    background: var(--prism-glass);
+}
+
+/* 侧栏底座与弹层的字体大小 / 行高 / 字距（Ardot 排版） */
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-profile {
+    height: 40px !important;
+    padding: 0 4px !important;
+    gap: 10px !important;
+    border-radius: 10px !important;
+}
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-profile-copy strong {
+    font-family: var(--prism-font-sans);
+    font-size: 13px !important;
+    line-height: 18px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    color: var(--prism-text-strong) !important;
+}
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-profile-copy span {
+    font-family: var(--prism-font-sans);
+    font-size: 11px !important;
+    line-height: 15px !important;
+    letter-spacing: 0 !important;
+    color: var(--prism-text-muted) !important;
+}
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-storage-used {
+    font-family: var(--prism-font-mono);
+    font-size: 12px !important;
+    line-height: 16px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    color: var(--prism-text-strong);
+}
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-storage-total,
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-storage-remain,
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-storage-meta {
+    font-size: 11px !important;
+    line-height: 15px !important;
+    letter-spacing: 0 !important;
+    color: var(--prism-text-muted) !important;
+}
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-storage-track {
+    height: 3px !important;
+    border-radius: 2px !important;
+}
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-checkin-title {
+    font-family: var(--prism-font-sans);
+    font-size: 13px !important;
+    line-height: 18px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+}
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-checkin-offer,
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-checkin-claim {
+    font-size: 11px !important;
+    line-height: 15px !important;
+    letter-spacing: 0 !important;
+}
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-checkin-offer em {
+    font-weight: 500 !important;
+}
+html:root[data-skin="prism"] .workspace-account-card .workspace-account-card-name strong {
+    font-size: 13px !important;
+    line-height: 18px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+}
+html:root[data-skin="prism"] .workspace-account-card :is(.workspace-account-card-meta, .workspace-account-card-wallet-label) {
+    font-size: 12px !important;
+    line-height: 18px !important;
+    letter-spacing: 0 !important;
+}
+html:root[data-skin="prism"] .workspace-account-card .workspace-account-card-balance {
+    font-family: var(--prism-font-mono);
+    font-size: 14px !important;
+    line-height: 20px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+}
+html:root[data-skin="prism"] .workspace-account-card .workspace-account-card-actions > :is(a, button) {
+    font-size: 13px !important;
+    line-height: 20px !important;
+    letter-spacing: 0 !important;
+}
+
+/* 顶栏：56 高、透明底、只留发丝线；工作台 48 左右边距，画布 18 */
+:root[data-skin="prism"] .app-user-workspace .app-workspace-topbar {
+    background: transparent !important;
+    min-height: 56px !important;
+    height: 56px !important;
+    padding-inline: 48px !important;
+    border-bottom: 1px solid var(--prism-divider) !important;
+    color: var(--prism-text-strong) !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+:root[data-skin="prism"] .app-user-workspace .app-workspace-shell:not(.is-spatial) .app-workspace-topbar {
+    background: var(--prism-glass-soft) !important;
+    padding-inline: 18px !important;
+    -webkit-backdrop-filter: blur(var(--prism-blur-panel)) saturate(130%);
+    backdrop-filter: blur(var(--prism-blur-panel)) saturate(130%);
+}
+:root[data-skin="prism"] .app-user-workspace .app-workspace-topbar-breadcrumb {
+    color: var(--prism-text-sub) !important;
+}
+:root[data-skin="prism"] .app-user-workspace .app-workspace-topbar-wallet {
+    background: var(--prism-glass) !important;
+    border-color: var(--prism-stroke-glass) !important;
+    -webkit-backdrop-filter: blur(var(--prism-blur-control));
+    backdrop-filter: blur(var(--prism-blur-control));
+}
+:root[data-skin="prism"] .app-user-workspace .app-workspace-topbar-topup {
+    background: var(--prism-gradient) !important;
+    color: #ffffff !important;
+    box-shadow: var(--prism-highlight), var(--prism-shadow-cta-sm);
+}
+
+/* 粘性页头：玻璃 + 底线 */
+:root[data-skin="prism"] .app-user-workspace .app-page-header {
+    background: var(--prism-glass-soft);
+    -webkit-backdrop-filter: blur(var(--prism-blur-control));
+    backdrop-filter: blur(var(--prism-blur-control));
+    border-bottom: 1px solid var(--prism-divider);
+}
+
+/* 创作工作区的品牌行用更高特异性对齐搜索框与导航左边界 */
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-shell.is-creation-workspace .app-workspace-sidebar-brand-row:not(.is-collapsed) {
+    min-height: 64px !important;
+    padding: 14px 12px 8px !important;
+    gap: 8px !important;
+    align-items: center !important;
+}
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-shell.is-creation-workspace .app-workspace-sidebar-brand-row:not(.is-collapsed) .app-workspace-sidebar-brand-button {
+    min-height: 44px !important;
+    padding: 0 !important;
+    gap: 10px !important;
+}
+
+/* 导航项：14/20，未选 Regular、激活 Bold 700；行高 36 */
+:root[data-skin="prism"] .app-user-workspace .app-workspace-nav-link:not(.is-collapsed) {
+    min-height: 36px !important;
+    padding: 0 10px !important;
+    border-radius: var(--prism-r-input) !important;
+    font-size: 14px !important;
+    line-height: 20px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    color: var(--prism-text-body) !important;
+}
+:root[data-skin="prism"] .app-user-workspace .app-workspace-nav-link:hover:not(.is-active) {
+    background: var(--prism-tint-soft) !important;
+    color: var(--prism-text-strong) !important;
+}
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-nav .app-workspace-nav-link:not(.is-collapsed) {
+    font-size: 14px !important;
+    line-height: 20px !important;
+    letter-spacing: 0 !important;
+}
+:root[data-skin="prism"] .app-user-workspace .app-workspace-nav-link.is-active,
+:root[data-skin="prism"].dark .app-user-workspace .app-workspace-nav-link.is-active {
+    color: var(--prism-nav-active-fg) !important;
+    font-weight: 700 !important;
+}
+:root[data-skin="prism"] .app-user-workspace .app-workspace-nav-link.is-active .app-workspace-nav-icon {
+    color: var(--prism-nav-icon-active) !important;
+}
+:root[data-skin="prism"] .app-user-workspace .app-workspace-nav-link .app-workspace-nav-icon {
+    color: var(--prism-text-muted);
+}
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-nav-group-toggle {
+    min-height: 24px !important;
+    padding: 2px 10px !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: var(--prism-text-muted) !important;
+    font-size: 12px !important;
+    line-height: 16px !important;
+    font-weight: 400 !important;
+}
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-nav-group-label {
+    font-family: var(--prism-font-sans);
+    font-size: 12px !important;
+    line-height: 16px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.02em !important;
+    text-transform: none !important;
+    color: inherit !important;
+}
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-nav-link:not(.is-collapsed) .app-workspace-nav-title {
+    font-size: 14px !important;
+    line-height: 20px !important;
+    font-weight: inherit !important;
+    letter-spacing: 0 !important;
+}
+
+/* 导航激活：tint 底 + 左侧 3×22 渐变光条（仅 prism 覆盖；
+   globals.css 的「选中不画竖线」是 classic 的用户决策，这里按幕棱镜规范恢复光条） */
+:root[data-skin="prism"] .app-user-workspace .app-workspace-nav-active-pill {
+    background: var(--prism-nav-active-bg) !important;
+    box-shadow: none !important;
+}
+:root[data-skin="prism"] .app-user-workspace .app-workspace-nav-link {
+    position: relative;
+}
+:root[data-skin="prism"] .app-user-workspace .app-workspace-nav-link.is-active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 3px;
+    height: 22px;
+    margin-top: -11px;
+    border-radius: 2px;
+    background: var(--prism-gradient);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* 品牌锁定：原始 logo（无方形卡片）+ SPECTRA 副标 + 宋体字标 24/32 +2px */
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-brand-row {
+    min-height: 58px !important;
+    padding: 12px 12px 6px !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-brand-button {
+    min-height: 40px !important;
+    padding: 0 !important;
+    gap: 10px !important;
+    border-radius: 10px !important;
+    font-size: 13px !important;
+    letter-spacing: 0 !important;
+    text-decoration: none;
+}
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-brand-mark,
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-brand-mark.is-builtin,
+html:root[data-skin="prism"] .app-user-workspace .brand-logo-frame.app-workspace-brand-mark {
+    width: 32px !important;
+    height: 32px !important;
+    flex: 0 0 32px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--prism-text-strong);
+}
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-brand-mark img {
+    width: 32px !important;
+    height: 32px !important;
+    max-width: none;
+    object-fit: contain;
+}
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-brand-glyph {
+    width: 28px;
+    height: 28px;
+}
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-shell.is-creation-workspace .app-workspace-sidebar-brand-row.is-collapsed .app-workspace-brand-mark {
+    width: 32px !important;
+    height: 32px !important;
+    flex-basis: 32px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-brand-copy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+    line-height: 1;
+}
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-brand-sublabel {
+    display: block;
+    font-family: var(--prism-font-mono);
+    font-size: 10px;
+    line-height: 14px;
+    font-weight: 500;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: var(--prism-indigo-ink);
+}
+html:root[data-skin="prism"].dark .app-user-workspace .app-workspace-brand-sublabel {
+    color: var(--prism-indigo-accent);
+}
+html:root[data-skin="prism"] .app-user-workspace .app-workspace-brand-wordmark {
+    font-family: var(--prism-font-serif);
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--prism-text-strong);
+}
+:root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar-brand-row .space-directory-icon {
+    background: linear-gradient(135deg, #8b96ff 0%, #a873ff 100%) !important;
+    color: #ffffff !important;
+    box-shadow: inset 0 0 0 1.4px rgba(255, 255, 255, 0.85) !important;
+}
+
+/* 无 backdrop-filter 时退到高不透明度纯色面，不能糊成一团 */
+@supports not (backdrop-filter: blur(1px)) {
+    :root[data-skin="prism"] .app-user-workspace .app-workspace-sidebar {
+        background: rgba(255, 255, 255, 0.94) !important;
+    }
+    :root[data-skin="prism"].dark .app-user-workspace .app-workspace-sidebar {
+        background: #101726 !important;
+    }
+    :root[data-skin="prism"] .app-user-workspace .app-page-header {
+        background: rgba(255, 255, 255, 0.94);
+    }
+    :root[data-skin="prism"].dark .app-user-workspace .app-page-header {
+        background: #101726;
+    }
+}

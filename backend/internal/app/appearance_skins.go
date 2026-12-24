@@ -209,15 +209,16 @@ func defaultAppearanceSkinThemes() []AppearanceSkinTheme {
 	return append([]AppearanceSkinTheme{classic, studio, warm, violet}, appearanceThemePackSkins[:]...)
 }
 
-func loadAppearanceThemePackSkins() [2]AppearanceSkinTheme {
+func loadAppearanceThemePackSkins() [3]AppearanceSkinTheme {
 	var definitions struct {
 		LongyingInk   AppearanceSkinTheme `json:"longyingInk"`
 		YunheXianguan AppearanceSkinTheme `json:"yunheXianguan"`
+		Prism         AppearanceSkinTheme `json:"prism"`
 	}
 	if err := json.Unmarshal(appearanceThemePackDefinitions, &definitions); err != nil {
 		panic(fmt.Errorf("decode bundled appearance theme packs: %w", err))
 	}
-	return [2]AppearanceSkinTheme{definitions.LongyingInk, definitions.YunheXianguan}
+	return [3]AppearanceSkinTheme{definitions.LongyingInk, definitions.YunheXianguan, definitions.Prism}
 }
 
 // 仅替换与版本 12 内置色板完全一致的 tokens。站点改名和十六进制颜色大小写不影响匹配。

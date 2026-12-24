@@ -128,3 +128,39 @@
 .ant-select.app-unified-select .ant-select-placeholder {
     padding-inline-start: 8px !important;
 }
+
+/* 幕棱镜：次按钮是半透明玻璃实体键，幽灵按钮仍只变文字与浅底。 */
+html:root[data-skin="prism"] .ant-btn.ant-btn-color-default:is(.ant-btn-variant-outlined, .ant-btn-variant-dashed):not(:disabled, .ant-btn-disabled, .ant-btn-background-ghost, [aria-pressed="true"]) {
+    border-color: var(--prism-stroke-glass) !important;
+    background: var(--prism-glass) !important;
+    color: var(--prism-text-strong) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 1px 2px rgba(27, 29, 38, 0.06),
+        0 0 0 1px rgba(27, 29, 38, 0.05) !important;
+    -webkit-backdrop-filter: blur(var(--prism-blur-control));
+    backdrop-filter: blur(var(--prism-blur-control));
+}
+html:root[data-skin="prism"] .ant-btn.ant-btn-color-default:is(.ant-btn-variant-outlined, .ant-btn-variant-dashed):not(:disabled, .ant-btn-disabled, .ant-btn-background-ghost, [aria-pressed="true"]):hover {
+    border-color: var(--button-secondary-hover-border) !important;
+    background: var(--button-secondary-hover-bg) !important;
+}
+html:root[data-skin="prism"].dark .ant-btn.ant-btn-color-default:is(.ant-btn-variant-outlined, .ant-btn-variant-dashed):not(:disabled, .ant-btn-disabled, .ant-btn-background-ghost, [aria-pressed="true"]) {
+    border-color: var(--button-secondary-border) !important;
+    background: var(--button-secondary-bg) !important;
+    color: var(--button-secondary-fg) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        0 0 0 1px rgba(255, 255, 255, 0.14) !important;
+}
+html:root[data-skin="prism"].dark .ant-btn.ant-btn-color-default:is(.ant-btn-variant-outlined, .ant-btn-variant-dashed):not(:disabled, .ant-btn-disabled, .ant-btn-background-ghost, [aria-pressed="true"]):hover {
+    background: var(--button-secondary-hover-bg) !important;
+    border-color: var(--button-secondary-hover-border) !important;
+}
+html:root[data-skin="prism"] .ant-btn.ant-btn-color-default:is(.ant-btn-variant-text, .ant-btn-variant-link):not(:disabled, .ant-btn-disabled, [aria-pressed="true"]) {
+    color: var(--button-ghost-fg);
+}
+html:root[data-skin="prism"] .ant-btn.ant-btn-color-default:is(.ant-btn-variant-text, .ant-btn-variant-link):not(:disabled, .ant-btn-disabled, [aria-pressed="true"]):hover {
+    background: var(--button-ghost-hover-bg) !important;
+    color: var(--button-ghost-hover-fg);
+}

@@ -1,0 +1,258 @@
+/* 幕棱镜 · 短剧（列表 projects/index.tsx + 新建向导 projects/create.tsx；只换材质与字阶） */
+
+html:root[data-skin="prism"] .drama-root {
+    --drama-line: var(--prism-divider);
+    --drama-line-strong: var(--prism-divider);
+    --drama-muted: var(--prism-text-muted);
+    --drama-faint: var(--prism-text-faint);
+    --drama-panel: var(--prism-glass);
+    --drama-sunken: var(--prism-glass-soft);
+    --drama-ok: var(--prism-success);
+    --drama-warn: var(--prism-warning);
+    --drama-err: var(--prism-danger);
+    --drama-run: var(--prism-indigo);
+    color: var(--prism-text-body);
+}
+
+/* 列表页头：通透 + 眉标 + Serif 34 */
+html:root[data-skin="prism"] .drama-library .studio-band .app-page-header {
+    background: transparent;
+    border-bottom: 0;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+html:root[data-skin="prism"] .drama-library .app-page-header > div > div::before {
+    display: block;
+    content: "DRAMA STUDIO · 剧本";
+    margin-bottom: 4px;
+    font-family: var(--prism-font-mono);
+    font-size: 10px;
+    line-height: 14px;
+    font-weight: 500;
+    letter-spacing: var(--prism-eye-letter);
+    text-transform: uppercase;
+    color: var(--prism-indigo-ink);
+}
+html:root[data-skin="prism"].dark .drama-library .app-page-header > div > div::before {
+    color: var(--prism-indigo-accent);
+}
+html:root[data-skin="prism"] .app-user-workspace .drama-library .app-projects-header-meta {
+    font-family: var(--prism-font-mono);
+    font-size: 12px;
+    color: var(--prism-text-muted);
+}
+
+/* 状态分段：胶囊外槽 + 激活实心主色 */
+html:root[data-skin="prism"] .drama-library .drama-library-status {
+    border: 1px solid var(--prism-stroke-glass);
+    border-radius: var(--prism-r-pill);
+    background: var(--prism-glass-soft);
+    -webkit-backdrop-filter: blur(var(--prism-blur-control));
+    backdrop-filter: blur(var(--prism-blur-control));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+html:root[data-skin="prism"] .drama-library .drama-library-status-item {
+    height: 28px;
+    border-radius: var(--prism-r-pill);
+    color: var(--prism-text-sub);
+    font-size: 12px;
+    font-weight: 500;
+}
+html:root[data-skin="prism"] .drama-library .drama-library-status-item:hover {
+    color: var(--prism-text-strong);
+}
+html:root[data-skin="prism"] .drama-library .drama-library-status-item[aria-checked="true"] {
+    background: var(--prism-gradient);
+    color: #ffffff;
+    box-shadow: var(--prism-highlight), var(--prism-shadow-cta-sm);
+}
+html:root[data-skin="prism"] .drama-library .drama-library-status-item[aria-checked="true"] b {
+    color: rgba(255, 255, 255, 0.82);
+}
+html:root[data-skin="prism"] .drama-library .drama-library-status-item[aria-checked="true"] .drama-dot {
+    color: #ffffff !important;
+}
+
+/* 作品卡：3 列 16 gap，18r 玻璃卡 */
+html:root[data-skin="prism"] .drama-library .drama-library-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 16px;
+}
+html:root[data-skin="prism"] .drama-library .drama-library-card {
+    border: 1px solid var(--prism-stroke-glass) !important;
+    border-radius: var(--prism-r-card-lg) !important;
+    background: var(--prism-glass-soft) !important;
+    -webkit-backdrop-filter: blur(var(--prism-blur-card)) saturate(140%);
+    backdrop-filter: blur(var(--prism-blur-card)) saturate(140%);
+    box-shadow: var(--prism-shadow-node), var(--prism-highlight) !important;
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+html:root[data-skin="prism"] .drama-library .drama-library-card:hover,
+html:root[data-skin="prism"] .drama-library .drama-library-card:focus-within {
+    border-color: var(--prism-stroke-brand) !important;
+    background: var(--prism-glass-strong) !important;
+    box-shadow: var(--prism-shadow-node), var(--prism-shadow-selected) !important;
+}
+html:root[data-skin="prism"] .drama-library .drama-library-cover {
+    border-radius: 12px;
+    background: var(--prism-glass-soft);
+}
+html:root[data-skin="prism"] .drama-library .drama-library-cover.is-empty {
+    background: radial-gradient(120% 80% at 20% 0%, rgba(92, 102, 232, 0.22), transparent 60%), linear-gradient(160deg, var(--prism-glass-strong), var(--prism-glass-soft));
+}
+html:root[data-skin="prism"] .app-user-workspace .drama-chip.drama-library-badge {
+    height: 22px;
+    padding: 0 9px;
+    border: 0;
+    border-radius: var(--prism-r-pill);
+    background: var(--prism-glass-solid);
+    color: var(--prism-text-strong);
+    font-size: 11px;
+    font-weight: 500;
+    -webkit-backdrop-filter: blur(var(--prism-blur-control));
+    backdrop-filter: blur(var(--prism-blur-control));
+}
+html:root[data-skin="prism"] .app-user-workspace .drama-chip.drama-library-badge.is-running {
+    color: var(--prism-indigo-text);
+}
+html:root[data-skin="prism"] .app-user-workspace .drama-chip.drama-library-badge.is-paused {
+    color: var(--prism-amber);
+}
+html:root[data-skin="prism"] .app-user-workspace .drama-chip.drama-library-badge.is-completed {
+    color: var(--prism-green);
+}
+html:root[data-skin="prism"] .app-user-workspace .drama-chip.drama-library-badge.is-draft {
+    color: var(--prism-text-sub);
+}
+html:root[data-skin="prism"] .drama-library .drama-library-body {
+    padding: 12px 8px 6px;
+    gap: 9px;
+}
+html:root[data-skin="prism"] .drama-library .drama-library-body h3 {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 22px;
+    color: var(--prism-text-strong);
+}
+html:root[data-skin="prism"] .drama-library .drama-library-meta {
+    color: var(--prism-text-muted);
+    font-size: 11px;
+    line-height: 16px;
+}
+html:root[data-skin="prism"] .drama-library .drama-library-segments {
+    gap: 3px;
+}
+html:root[data-skin="prism"] .drama-library .drama-library-segments > span {
+    height: 4px;
+    border-radius: var(--prism-r-bar);
+    background: color-mix(in srgb, var(--prism-indigo) 12%, transparent);
+}
+html:root[data-skin="prism"] .drama-library .drama-library-segments i {
+    background: var(--prism-indigo);
+}
+html:root[data-skin="prism"].dark .drama-library .drama-library-segments i {
+    background: var(--prism-indigo-fill);
+}
+html:root[data-skin="prism"] .drama-library .drama-library-progress-text {
+    color: var(--prism-text-muted);
+    font-family: var(--prism-font-mono);
+    font-size: 11px;
+}
+html:root[data-skin="prism"] .drama-library .drama-library-progress-text b {
+    color: var(--prism-text-strong);
+    font-weight: 500;
+}
+html:root[data-skin="prism"] .drama-library .drama-library-entry {
+    border-top-color: var(--prism-divider);
+    color: var(--prism-indigo-ink);
+    font-size: 12px;
+    font-weight: 500;
+}
+html:root[data-skin="prism"].dark .drama-library .drama-library-entry {
+    color: var(--prism-indigo-accent);
+}
+html:root[data-skin="prism"] .drama-library .drama-library-entry:hover {
+    color: var(--prism-indigo-deep);
+}
+html:root[data-skin="prism"].dark .drama-library .drama-library-entry:hover {
+    color: var(--prism-indigo-bright);
+}
+html:root[data-skin="prism"] .drama-library .drama-library-menu .product-icon-button {
+    border-radius: var(--prism-r-pill);
+    background: var(--prism-glass-solid);
+    box-shadow: inset 0 0 0 1px var(--prism-stroke-glass);
+}
+html:root[data-skin="prism"] .drama-library .drama-library-drop {
+    border-color: var(--prism-stroke-selected);
+    border-radius: var(--prism-r-card-lg);
+    background: color-mix(in srgb, var(--prism-canvas) 84%, var(--prism-tint));
+}
+
+/* 新建向导 / 制作台外壳：半透明玻璃面板，底图透出 */
+html:root[data-skin="prism"] .drama-create-page .drama-root {
+    background: transparent !important;
+}
+html:root[data-skin="prism"] .drama-compose {
+    background: transparent;
+}
+html:root[data-skin="prism"] .drama-compose-head h1 {
+    font-family: var(--prism-font-serif);
+    font-weight: 600;
+    color: var(--prism-text-strong);
+}
+html:root[data-skin="prism"] .drama-compose-novel,
+html:root[data-skin="prism"] .drama-compose-side {
+    border-color: var(--prism-stroke-glass);
+    background: var(--prism-glass-soft);
+    -webkit-backdrop-filter: blur(var(--prism-blur-panel)) saturate(130%);
+    backdrop-filter: blur(var(--prism-blur-panel)) saturate(130%);
+}
+html:root[data-skin="prism"] .drama-compose-main {
+    background: transparent;
+}
+html:root[data-skin="prism"] .drama-compose-text,
+html:root[data-skin="prism"] .drama-compose-preview {
+    border-color: var(--prism-stroke-glass);
+    background: var(--prism-glass-soft);
+    -webkit-backdrop-filter: blur(var(--prism-blur-card));
+    backdrop-filter: blur(var(--prism-blur-card));
+}
+html:root[data-skin="prism"] .drama-compose-models,
+html:root[data-skin="prism"] .drama-compose-estimate > div {
+    border-color: var(--prism-stroke-glass);
+    border-radius: var(--prism-r-card);
+    background: var(--prism-glass);
+}
+html:root[data-skin="prism"] .drama-compose-launch {
+    border-top-color: var(--prism-divider);
+    background: color-mix(in srgb, var(--prism-canvas) 82%, transparent);
+    -webkit-backdrop-filter: blur(var(--prism-blur-control));
+    backdrop-filter: blur(var(--prism-blur-control));
+}
+html:root[data-skin="prism"] .drama-drop {
+    border-radius: var(--prism-r-card-lg);
+    border-color: var(--prism-stroke-brand);
+    background: var(--prism-glass-soft);
+    -webkit-backdrop-filter: blur(var(--prism-blur-card));
+    backdrop-filter: blur(var(--prism-blur-card));
+}
+html:root[data-skin="prism"] .drama-drop-icon,
+html:root[data-skin="prism"] .drama-drop-steps span {
+    border-color: var(--prism-stroke-glass);
+    border-radius: var(--prism-r-card);
+    background: var(--prism-glass);
+}
+html:root[data-skin="prism"] .drama-compose-empty .drama-drop h2 {
+    font-family: var(--prism-font-serif);
+    color: var(--prism-text-strong);
+}
+html:root[data-skin="prism"] .drama-section-title {
+    font-family: var(--prism-font-serif);
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+    color: var(--prism-text-strong);
+}

@@ -70,3 +70,21 @@ describe("云鹤仙观主题包", () => {
         expect(preset("light").label).toBe("经典浅色");
     });
 });
+
+describe("幕棱镜主题包", () => {
+    afterEach(() => applyThemePackCanvas("classic"));
+
+    test("登记皮肤并套用/还原画布配色，不补齐可选能力", async () => {
+        await import("@/themes/prism");
+        const pack = themePackFor("prism");
+        expect(pack?.name).toBe("幕棱镜");
+        expect(pack?.skin.id).toBe("prism");
+        expect(pack?.copy?.homeHeading).toBe("一个故事千种色彩");
+        expect(pack?.agentOrb).toBeUndefined();
+        applyThemePackCanvas("prism");
+        expect(canvasThemes.light.canvas.background).toBe("#F2F0EB");
+        expect(canvasThemes.dark.node.fill).toBe("#131B2D");
+        applyThemePackCanvas("classic");
+        expect(canvasThemes.light.canvas.background).toBe("#FFFFFF");
+    });
+});

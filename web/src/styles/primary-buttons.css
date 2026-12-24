@@ -53,3 +53,9 @@
     box-shadow: none !important;
     opacity: var(--button-disabled-opacity);
 }
+
+/* 幕棱镜：主按钮是 135° 靛蓝→光谱紫渐变，加一圈白色高光描边；文字恒为白色。 */
+html:root[data-skin="prism"] .ant-btn.ant-btn-color-primary.ant-btn-variant-solid:not(:disabled, .ant-btn-disabled, [aria-pressed="true"]) {
+    border-color: rgba(255, 255, 255, 0.35) !important;
+    color: var(--button-primary-fg, #ffffff) !important;
+}

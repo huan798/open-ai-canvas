@@ -1,5 +1,5 @@
 import { Popover } from "antd";
-import { ChevronRight, ChevronsUpDown, CircleUserRound, Clock3, ImagePlay, Link2, MonitorSmartphone, PanelLeftClose, PanelLeftOpen, Store, UsersRound, Video, Wallet, FileText } from "lucide-react";
+import { ChevronRight, ChevronsUpDown, CircleUserRound, Clock3, ImagePlay, Link2, MonitorSmartphone, PanelLeftClose, PanelLeftOpen, Search, Store, UsersRound, Video, Wallet, FileText } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { mediaParseQuery } from "@/services/api/media-parse";
 import { LayoutGroup, motion, useReducedMotion } from "motion/react";
@@ -170,7 +170,12 @@ function WorkspaceSwitcher({ collapsed, onNavigate, onExpand, onCollapse }: { co
             ) : (
                 <Link to="/" onClick={onNavigate} className="app-workspace-sidebar-brand-button group" aria-label={t("shell.brandHome", { brand: appearance.brandName })}>
                     {mark}
-                    {!collapsed ? <span className="app-workspace-brand-wordmark truncate">{appearance.brandName}</span> : null}
+                    {!collapsed ? (
+                        <span className="app-workspace-brand-copy">
+                            <span className="app-workspace-brand-sublabel">SPECTRA</span>
+                            <span className="app-workspace-brand-wordmark truncate">{appearance.brandName}</span>
+                        </span>
+                    ) : null}
                 </Link>
             )}
             <button
@@ -419,6 +424,15 @@ export function WorkspaceSidebarNav({ collapsed, onNavigate, onOpenSearch, onExp
     return (
         <div className={cn("app-workspace-sidebar-nav flex h-full shrink-0 flex-col", collapsed && "is-collapsed")}>
             <WorkspaceSwitcher collapsed={collapsed} onNavigate={onNavigate} onExpand={onExpand} onCollapse={onCollapse} />
+            {!collapsed ? (
+                <button type="button" className="app-workspace-sidebar-search" onClick={onOpenSearch} aria-label={t("shell.palette.placeholder")}>
+                    <Search aria-hidden strokeWidth={1.6} />
+                    <span className="app-workspace-sidebar-search-label">{t("shell.palette.placeholder")}</span>
+                    <span className="app-workspace-sidebar-search-key" aria-hidden>
+                        ⌘K
+                    </span>
+                </button>
+            ) : null}
 
             <LayoutGroup id="workspace-sidebar-nav">
                 <div

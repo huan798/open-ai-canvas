@@ -1,5 +1,16 @@
 /* Shared product components. Page files own composition; these rules own material,
    control geometry and interaction. Spatial canvas and admin layouts stay isolated. */
+/* 侧栏搜索入口只由主题包（如 prism）启用；默认隐藏，避免改变 classic / 其他皮肤。 */
+.app-workspace-sidebar-search {
+    display: none;
+}
+/* 品牌英文副标（SPECTRA）同样由主题包启用；默认不改变其他皮肤的横向品牌行。 */
+.app-workspace-brand-copy {
+    display: contents;
+}
+.app-workspace-brand-sublabel {
+    display: none;
+}
 .app-user-workspace .studio-collection-page > div {
     width: min(var(--product-content-max), calc(100% - 64px));
     margin-inline: auto;

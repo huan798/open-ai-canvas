@@ -1,0 +1,193 @@
+:root[data-skin="prism"] {
+    /* 表面 */
+    --prism-canvas: #f1f0ea;
+    --prism-canvas-grad: linear-gradient(180deg, #f7f6f2 0%, #f0efe9 55%, #e6e5de 100%);
+    /* 背景光场：预览稿里的两团靛蓝 / 光谱紫径向光，玻璃面靠它折射出材质感 */
+    --prism-orb-indigo: rgba(92, 102, 232, 0.26);
+    --prism-orb-violet: rgba(168, 115, 255, 0.2);
+    --prism-orb-cyan: rgba(92, 173, 219, 0.1);
+    --prism-glass: rgba(255, 255, 255, 0.55);
+    --prism-glass-soft: rgba(255, 255, 255, 0.44);
+    --prism-glass-strong: rgba(255, 255, 255, 0.62);
+    --prism-glass-solid: rgba(255, 255, 255, 0.86);
+    --prism-well: rgba(27, 29, 38, 0.06);
+    --prism-divider: rgba(27, 29, 38, 0.08);
+    --prism-scrim: rgba(13, 15, 23, 0.56);
+
+    /* 文字 */
+    --prism-text-strong: #1b1d26;
+    --prism-text-body: #414763;
+    --prism-text-sub: #5f6373;
+    --prism-text-muted: #8b90a8;
+    --prism-text-faint: #a2a6ba;
+    --prism-placeholder: #6b7090;
+
+    /* 品牌 */
+    --prism-indigo: #5c66e8;
+    --prism-indigo-ink: #4b57d6;
+    --prism-indigo-text: #2b34a8;
+    --prism-indigo-deep: #3f4bc4;
+    --prism-tint: rgba(92, 102, 232, 0.12);
+    --prism-tint-soft: rgba(92, 102, 232, 0.08);
+    --prism-gradient: linear-gradient(135deg, #5c66e8 0%, #a873ff 100%);
+
+    /* 类目与状态 */
+    --prism-violet: #5b3fc4;
+    --prism-violet-tint: rgba(122, 92, 214, 0.1);
+    --prism-amber: #8a5e1e;
+    --prism-amber-tint: rgba(191, 138, 51, 0.1);
+    --prism-green: #1f6e52;
+    --prism-green-tint: rgba(61, 156, 120, 0.1);
+    --prism-cyan: #16587a;
+    --prism-cyan-tint: rgba(46, 128, 168, 0.1);
+    --prism-success: #3e9b78;
+    --prism-warning: #c08a34;
+    --prism-danger: #c43b3b;
+
+    /* 描边 */
+    --prism-stroke-glass: rgba(255, 255, 255, 0.9);
+    --prism-stroke-hairline: rgba(27, 29, 38, 0.08);
+    --prism-stroke-brand: rgba(92, 102, 232, 0.34);
+    --prism-stroke-selected: #5c66e8;
+
+    /* 导航激活 */
+    --prism-nav-active-bg: rgba(92, 102, 232, 0.08);
+    --prism-nav-active-fg: #2b34a8;
+    --prism-nav-icon-active: #4b57d6;
+
+    /* 材质 */
+    --prism-blur-panel: 24px;
+    --prism-blur-card: 20px;
+    --prism-blur-media: 18px;
+    --prism-blur-control: 16px;
+    --prism-blur-hero: 32px;
+    --prism-blur-hair: 12px;
+    --prism-shadow-cta: 0 8px 18px -4px rgba(92, 102, 209, 0.38);
+    --prism-shadow-cta-sm: 0 6px 14px -4px rgba(92, 102, 209, 0.35);
+    --prism-shadow-panel: 0 20px 44px -10px rgba(92, 102, 209, 0.14);
+    --prism-shadow-node: 0 12px 28px -8px rgba(92, 102, 209, 0.12);
+    --prism-shadow-selected: 0 16px 36px -8px rgba(92, 102, 232, 0.28);
+    --prism-shadow-chip: 0 4px 12px rgba(92, 102, 209, 0.18);
+    --prism-shadow-float: 0 4px 12px rgba(13, 15, 31, 0.35);
+    --prism-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.4);
+
+    /* 圆角 */
+    --prism-r-pill: 999px;
+    --prism-r-input: 10px;
+    --prism-r-control: 9px;
+    --prism-r-tile: 12px;
+    --prism-r-node: 14px;
+    --prism-r-card: 16px;
+    --prism-r-card-lg: 18px;
+    --prism-r-panel: 24px;
+    --prism-r-bar: 2px;
+
+    /* 字族 */
+    --prism-font-serif: "Prism Serif", "Songti SC", "STSong", "SimSun", serif;
+    --prism-font-display: "Prism Display", "Prism Serif", "Songti SC", "STSong", serif;
+    --prism-font-sans: "Inter Variable", "Inter", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+    --prism-font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* 按钮：主按钮渐变 + 同色投影，次按钮玻璃实体键 */
+    --button-primary-shadow: var(--prism-highlight), var(--prism-shadow-cta);
+    --button-primary-active-shadow: 0 4px 10px -4px rgba(92, 102, 209, 0.35);
+    --button-secondary-bg: var(--prism-glass);
+    --button-secondary-hover-bg: rgba(255, 255, 255, 0.72);
+    --button-secondary-active-bg: rgba(255, 255, 255, 0.84);
+    --button-secondary-fg: var(--prism-text-strong);
+    --button-secondary-border: var(--prism-stroke-glass);
+    --button-secondary-hover-border: rgba(255, 255, 255, 1);
+    --button-secondary-shadow: none;
+    --button-ghost-fg: var(--prism-text-sub);
+    --button-ghost-hover-fg: var(--prism-text-strong);
+    --button-ghost-hover-bg: rgba(27, 29, 38, 0.055);
+    --button-ghost-active-bg: rgba(27, 29, 38, 0.085);
+
+    --focus-ring-width: 2px;
+    --ring: #5c66e8;
+    color-scheme: light;
+}
+
+:root[data-skin="prism"].dark {
+    --prism-canvas: #0a1020;
+    --prism-canvas-grad: linear-gradient(180deg, #0d1424 0%, #0a1020 55%, #070a15 100%);
+    --prism-orb-indigo: rgba(92, 102, 232, 0.36);
+    --prism-orb-violet: rgba(168, 115, 255, 0.24);
+    --prism-orb-cyan: rgba(92, 173, 219, 0.1);
+    --prism-glass: rgba(255, 255, 255, 0.06);
+    --prism-glass-soft: rgba(255, 255, 255, 0.045);
+    --prism-glass-strong: rgba(255, 255, 255, 0.08);
+    --prism-glass-solid: rgba(255, 255, 255, 0.1);
+    --prism-float: rgba(26, 36, 66, 0.88);
+    --prism-well: rgba(255, 255, 255, 0.05);
+    --prism-divider: rgba(255, 255, 255, 0.1);
+    --prism-scrim: rgba(13, 18, 36, 0.68);
+
+    --prism-text-strong: #f0f3ff;
+    --prism-text-control: #e8eeff;
+    --prism-text-body: #c6cee6;
+    --prism-text-sub: #dce1f5;
+    --prism-text-desc: #a4aece;
+    --prism-text-muted: #7a85a8;
+    --prism-text-faint: #5a6788;
+    --prism-text-deep: #6b7695;
+    --prism-placeholder: #7a85a8;
+
+    --prism-indigo: #5c66e8;
+    --prism-indigo-bright: #9aa6ff;
+    --prism-indigo-accent: #8e9bff;
+    --prism-indigo-fill: #6b78fa;
+    --prism-indigo-text: #c6ceff;
+    --prism-tint: rgba(140, 153, 255, 0.16);
+    --prism-tint-soft: rgba(140, 153, 255, 0.1);
+    --prism-gradient: linear-gradient(135deg, #5c66e8 0%, #a873ff 100%);
+
+    --prism-violet: #b8a4ff;
+    --prism-violet-tint: rgba(173, 143, 255, 0.16);
+    --prism-amber: #e5bc72;
+    --prism-amber-tint: rgba(229, 184, 107, 0.16);
+    --prism-green: #a6e3c8;
+    --prism-green-tint: rgba(102, 199, 163, 0.16);
+    --prism-cyan: #a6d4ee;
+    --prism-cyan-tint: rgba(92, 173, 219, 0.16);
+    --prism-success: #59bd99;
+    --prism-warning: #d99e4d;
+    --prism-danger: #f07178;
+
+    --prism-stroke-glass: rgba(255, 255, 255, 0.1);
+    --prism-stroke-glass-soft: rgba(255, 255, 255, 0.13);
+    --prism-stroke-edge: rgba(255, 255, 255, 0.32);
+    --prism-stroke-hairline: rgba(255, 255, 255, 0.08);
+    --prism-stroke-brand: rgba(140, 153, 255, 0.4);
+    --prism-stroke-selected: #8c99ff;
+
+    --prism-nav-active-bg: rgba(140, 153, 255, 0.12);
+    --prism-nav-active-fg: #f0f3ff;
+    --prism-nav-icon-active: #9aa6ff;
+
+    --prism-shadow-cta: 0 8px 20px -4px rgba(92, 102, 209, 0.45);
+    --prism-shadow-cta-sm: 0 6px 14px -4px rgba(92, 102, 209, 0.45);
+    --prism-shadow-panel: 0 20px 44px -10px rgba(0, 0, 0, 0.34);
+    --prism-shadow-node: 0 12px 28px -8px rgba(0, 0, 0, 0.45);
+    --prism-shadow-selected: 0 16px 36px -8px rgba(77, 87, 219, 0.4);
+    --prism-shadow-chip: 0 4px 12px rgba(92, 102, 209, 0.4);
+    --prism-shadow-float: 0 4px 12px rgba(0, 0, 0, 0.45);
+    --prism-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+
+    --button-primary-shadow: var(--prism-highlight), var(--prism-shadow-cta);
+    --button-primary-active-shadow: 0 4px 10px -4px rgba(77, 87, 219, 0.45);
+    --button-secondary-bg: rgba(255, 255, 255, 0.07);
+    --button-secondary-hover-bg: rgba(255, 255, 255, 0.1);
+    --button-secondary-active-bg: rgba(255, 255, 255, 0.13);
+    --button-secondary-fg: var(--prism-text-control);
+    --button-secondary-border: rgba(255, 255, 255, 0.13);
+    --button-secondary-hover-border: rgba(255, 255, 255, 0.2);
+    --button-secondary-shadow: none;
+    --button-ghost-fg: var(--prism-text-desc);
+    --button-ghost-hover-fg: var(--prism-text-strong);
+    --button-ghost-hover-bg: rgba(255, 255, 255, 0.06);
+    --button-ghost-active-bg: rgba(255, 255, 255, 0.09);
+
+    --ring: #9aa6ff;
+    color-scheme: dark;
+}
